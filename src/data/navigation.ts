@@ -1,0 +1,35 @@
+export interface NavItem {
+  labelTe: string;
+  href: string;
+}
+
+export const HEADER_NAV_ITEMS: NavItem[] = [
+  { labelTe: "ముఖపుట", href: "/" },
+  { labelTe: "మా గురించి", href: "/about" },
+  { labelTe: "వ్యవస్థాపకులు", href: "/founder" },
+  { labelTe: "ఆధ్యాత్మిక కార్యక్రమాలు", href: "/spiritual-activities" },
+  { labelTe: "సేవా కార్యక్రమాలు", href: "/social-services" },
+  { labelTe: "చిత్రమాలిక", href: "/gallery" },
+  { labelTe: "వార్తలు", href: "/news" },
+  { labelTe: "సంప్రదించండి", href: "/contact" },
+];
+
+export const FOOTER_QUICK_LINKS: NavItem[] = [
+  { labelTe: "ముఖపుట", href: "/" },
+  { labelTe: "మా గురించి", href: "/about" },
+  { labelTe: "వ్యవస్థాపకులు", href: "/founder" },
+  { labelTe: "ఆధ్యాత్మిక కార్యక్రమాలు", href: "/spiritual-activities" },
+  { labelTe: "సేవా కార్యక్రమాలు", href: "/social-services" },
+  { labelTe: "కార్యక్రమాలు", href: "/events" },
+  { labelTe: "చిత్రమాలిక", href: "/gallery" },
+  { labelTe: "వీడియోలు", href: "/videos" },
+  { labelTe: "పురస్కారాలు", href: "/achievements" },
+  { labelTe: "వార్తలు", href: "/news" },
+  { labelTe: "విరాళాలు", href: "/donate" },
+  { labelTe: "సంప్రదించండి", href: "/contact" },
+];
+
+export const LEGAL_LINKS: NavItem[] = [
+  { labelTe: "గోప్యతా విధానం", href: "/privacy-policy" },
+  { labelTe: "నిబంధనలు మరియు షరతులు", href: "/terms" },
+];

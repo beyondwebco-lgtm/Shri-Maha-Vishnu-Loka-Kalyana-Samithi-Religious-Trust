@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-saffron: #F59E0B;
+  --color-saffron-deep: #D97706;
+  --color-maroon: #800020;
+  --color-maroon-deep: #580016;
+  --color-gold: #D4AF37;
+  --color-gold-soft: #E8CC6E;
+  --color-gold-deep: #997914;
+  --color-sandalwood: #F5E6CC;
+  --color-sandalwood-light: #FBF4E6;
+  --color-ivory: #FFFDF5;
+  --color-brown: #3D2415;
+  --color-brown-muted: #6A4935;
+
+  --font-sans: var(--font-noto-sans-telugu), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-noto-serif-telugu), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FFFDF5;
+    color: #3D2415;
+    font-family: var(--font-noto-sans-telugu), system-ui, sans-serif;
+    line-height: 1.78;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-noto-serif-telugu), serif;
+    line-height: 1.38;
+    letter-spacing: 0.005em;
+  }
+}
+
+/* Subtle traditional temple border motif */
+.temple-border-top {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #D4AF37 0px,
+    #D4AF37 12px,
+    transparent 12px,
+    transparent 18px,
+    #800020 18px,
+    #800020 24px,
+    transparent 24px,
+    transparent 30px
+  );
+  height: 4px;
+}
+
+.temple-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF0 100%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 10px 30px -12px rgba(61, 36, 21, 0.12);
+}
+
+.temple-card:hover {
+  border-color: rgba(212, 175, 55, 0.72);
+  box-shadow: 0 18px 36px -14px rgba(128, 0, 32, 0.16);
+}
+
+/* Subtle mandala radial pattern for devotional backdrops */
+.mandala-backdrop {
+  background-image:
+    radial-gradient(circle at center, rgba(212, 175, 55, 0.12) 0%, transparent 60%),
+    repeating-radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0px, rgba(212, 175, 55, 0.05) 1px, transparent 1px, transparent 28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
