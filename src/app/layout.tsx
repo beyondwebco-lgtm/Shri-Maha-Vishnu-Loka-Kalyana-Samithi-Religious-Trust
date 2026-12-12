@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingActions } from "@/components/FloatingActions";
 import { MotionProvider } from "@/components/MotionPrimitives";
+import { PageTransition } from "@/components/PageTransition";
 import { TRUST_INFO } from "@/data/trust";
 import { CONTACT_INFO } from "@/data/contact";
 
@@ -112,8 +113,8 @@ export default function RootLayout({
             ప్రధాన విషయానికి వెళ్లండి
           </a>
           <SiteHeader />
-          <main id="main-content" className="flex-1">
-            {children}
+          <main id="main-content" className="flex-1 overflow-x-clip">
+            <PageTransition>{children}</PageTransition>
           </main>
           <SiteFooter />
           <FloatingActions />

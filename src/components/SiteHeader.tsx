@@ -10,9 +10,10 @@ import { TRUST_INFO } from "@/data/trust";
 import { DONATION_INFO } from "@/data/donations";
 
 export function SiteHeader() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const mobileOpen = openForPath === pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -23,7 +24,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") setOpenForPath(null);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -49,7 +50,7 @@ export function SiteHeader() {
           <Link
             href="/"
             className="flex items-center gap-2.5 sm:gap-3 min-w-0 group"
-            onClick={() => setMobileOpen(false)}
+            onClick={() => setOpenForPath(null)}
           >
             <div className="relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-full border-2 border-gold shadow-sm bg-sandalwood">
               <img
@@ -71,7 +72,7 @@ export function SiteHeader() {
           {/* Desktop Navigation */}
           <nav
             aria-label="ప్రధాన నావిగేషన్"
-            className="hidden xl:flex items-center gap-1"
+            className="hidden xl:flex items-center gap-0.5 2xl:gap-1"
           >
             {HEADER_NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
@@ -79,9 +80,9 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-2.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors ${
+                  className={`px-2 2xl:px-3 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
                     active
-                      ? "bg-sandalwood text-maroon"
+                      ? "bg-sandalwood text-maroon shadow-xs"
                       : "text-brown hover:bg-sandalwood-light hover:text-maroon"
                   }`}
                 >
@@ -96,7 +97,7 @@ export function SiteHeader() {
             {DONATION_INFO.hasVerifiedTaxDetails && (
               <Link
                 href="/donate"
-                onClick={() => setMobileOpen(false)}
+                onClick={() => setOpenForPath(null)}
                 className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-maroon to-maroon-deep px-4 py-2 text-xs sm:text-sm font-semibold text-ivory shadow-sm border border-gold/60 hover:from-maroon-deep hover:to-maroon transition-all whitespace-nowrap"
               >
                 <HeartHandshake className="h-4 w-4 text-gold-soft" />
@@ -106,7 +107,9 @@ export function SiteHeader() {
 
             <button
               type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
+              onClick={() =>
+                setOpenForPath((prev) => (prev === pathname ? null : pathname))
+              }
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "మెనూ మూసివేయండి" : "మెనూ తెరవండి"}
               className="xl:hidden inline-flex items-center justify-center rounded-xl border border-gold/50 bg-sandalwood-light p-2.5 text-maroon hover:bg-sandalwood transition-colors"
@@ -128,8 +131,8 @@ export function SiteHeader() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="xl:hidden overflow-hidden border-t border-gold/30 bg-ivory shadow-lg"
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="xl:hidden overflow-y-auto max-h-[calc(100dvh-76px)] border-t border-gold/30 bg-ivory shadow-lg"
           >
             <nav
               aria-label="మొబైల్ నావిగేషన్"
@@ -141,7 +144,7 @@ export function SiteHeader() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => setOpenForPath(null)}
                     className={`rounded-xl px-4 py-3 text-base font-semibold transition-colors ${
                       active
                         ? "bg-sandalwood text-maroon border border-gold/40"
@@ -156,21 +159,21 @@ export function SiteHeader() {
               <div className="grid grid-cols-2 gap-2 pt-2 border-t border-gold/25 mt-2">
                 <Link
                   href="/events"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => setOpenForPath(null)}
                   className="rounded-xl border border-gold/40 bg-sandalwood-light px-3 py-2.5 text-center text-sm font-semibold text-maroon"
                 >
                   కార్యక్రమాలు
                 </Link>
                 <Link
                   href="/videos"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => setOpenForPath(null)}
                   className="rounded-xl border border-gold/40 bg-sandalwood-light px-3 py-2.5 text-center text-sm font-semibold text-maroon"
                 >
                   వీడియోలు
                 </Link>
                 <Link
                   href="/achievements"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => setOpenForPath(null)}
                   className="rounded-xl border border-gold/40 bg-sandalwood-light px-3 py-2.5 text-center text-sm font-semibold text-maroon col-span-2"
                 >
                   పురస్కారాలు మరియు గుర్తింపులు
@@ -180,7 +183,7 @@ export function SiteHeader() {
               {DONATION_INFO.hasVerifiedTaxDetails && (
                 <Link
                   href="/donate"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => setOpenForPath(null)}
                   className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-3 text-base font-semibold text-ivory border border-gold/60"
                 >
                   <HeartHandshake className="h-5 w-5 text-gold-soft" />

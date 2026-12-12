@@ -147,11 +147,11 @@ export default function AboutPage() {
             eyebrowTe="2013 – నేటి వరకు"
             titleTe="మా సేవా ప్రస్థానం"
           />
-          <div className="relative pl-6 sm:pl-10 border-l-2 border-gold/60 space-y-6">
+          <div className="relative pl-7 sm:pl-10 border-l-2 border-gold/60 space-y-6">
             {TRUST_JOURNEY.map((m) => (
               <div key={m.id} className="relative temple-card rounded-2xl p-5">
                 <span
-                  className="absolute -left-[33px] sm:-left-[49px] top-6 h-4 w-4 rounded-full bg-saffron border-4 border-ivory ring-2 ring-gold"
+                  className="absolute -left-[37px] sm:-left-[49px] top-6 h-4 w-4 rounded-full bg-saffron border-4 border-ivory ring-2 ring-gold"
                   aria-hidden="true"
                 />
                 <span className="inline-block rounded-full bg-sandalwood px-3 py-0.5 text-xs font-bold text-maroon">

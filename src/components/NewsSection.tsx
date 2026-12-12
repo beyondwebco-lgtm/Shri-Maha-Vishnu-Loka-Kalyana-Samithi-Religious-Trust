@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { ExternalLink, Newspaper, ZoomIn, X } from "lucide-react";
 import { NEWS_ARTICLES, NewsArticle } from "@/data/news";
 
@@ -9,6 +10,15 @@ export function NewsSection({ maxItems }: { maxItems?: number }) {
     null
   );
   const items = maxItems ? NEWS_ARTICLES.slice(0, maxItems) : NEWS_ARTICLES;
+
+  useEffect(() => {
+    if (!previewArticle) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreviewArticle(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [previewArticle]);
 
   return (
     <div>
@@ -83,46 +93,56 @@ export function NewsSection({ maxItems }: { maxItems?: number }) {
       </div>
 
       {/* Readable Newspaper Clipping Lightbox */}
-      {previewArticle && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label={previewArticle.headlineTe}
-          onClick={() => setPreviewArticle(null)}
-        >
-          <div
-            className="relative max-w-3xl w-full rounded-2xl bg-ivory border-2 border-gold/60 overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {previewArticle && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-3 sm:p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={previewArticle.headlineTe}
+            onClick={() => setPreviewArticle(null)}
           >
-            <div className="flex items-center justify-between gap-4 px-5 py-3.5 bg-maroon text-ivory">
-              <div>
-                <p className="text-xs text-gold-soft font-semibold">
-                  {previewArticle.publicationTe} • {previewArticle.dateTe}
-                </p>
-                <h3 className="font-serif text-base sm:text-lg font-bold leading-snug">
-                  {previewArticle.headlineTe}
-                </h3>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="relative max-w-3xl w-full rounded-2xl bg-ivory border-2 border-gold/60 overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-4 px-5 py-3.5 bg-maroon text-ivory">
+                <div>
+                  <p className="text-xs text-gold-soft font-semibold">
+                    {previewArticle.publicationTe} • {previewArticle.dateTe}
+                  </p>
+                  <h3 className="font-serif text-base sm:text-lg font-bold leading-snug">
+                    {previewArticle.headlineTe}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewArticle(null)}
+                  aria-label="క్లిప్పింగ్ మూసివేయండి"
+                  className="rounded-full bg-white/15 p-2 text-ivory hover:bg-white/25 transition-colors shrink-0"
+                >
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setPreviewArticle(null)}
-                aria-label="క్లిప్పింగ్ మూసివేయండి"
-                className="rounded-full bg-white/15 p-2 text-ivory hover:bg-white/25 transition-colors shrink-0"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="overflow-auto p-4 bg-sandalwood-light flex justify-center">
-              <img
-                src={previewArticle.image}
-                alt={previewArticle.altTe}
-                className="max-w-full h-auto rounded-lg shadow-md"
-              />
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="overflow-auto p-4 bg-sandalwood-light flex justify-center">
+                <img
+                  src={previewArticle.image}
+                  alt={previewArticle.altTe}
+                  className="max-w-full h-auto rounded-lg shadow-md"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

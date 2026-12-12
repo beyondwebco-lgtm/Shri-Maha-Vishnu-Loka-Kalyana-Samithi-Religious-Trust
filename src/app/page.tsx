@@ -404,7 +404,7 @@ export default function HomePage() {
             subtitleTe="ధార్మిక ట్రస్ట్ స్థాపన నుండి నేటి వరకు సాధించిన ప్రధాన మైలురాళ్లు"
           />
 
-          <div className="relative pl-6 sm:pl-10 border-l-2 border-gold/60 space-y-8">
+          <div className="relative pl-7 sm:pl-10 border-l-2 border-gold/60 space-y-8">
             {TRUST_JOURNEY.map((milestone, idx) => (
               <StaggerCard
                 key={milestone.id}
@@ -412,7 +412,7 @@ export default function HomePage() {
                 className="relative temple-card rounded-2xl p-5 sm:p-6"
               >
                 <span
-                  className="absolute -left-[33px] sm:-left-[49px] top-6 h-4 w-4 rounded-full bg-saffron border-4 border-ivory ring-2 ring-gold"
+                  className="absolute -left-[37px] sm:-left-[49px] top-6 h-4 w-4 rounded-full bg-saffron border-4 border-ivory ring-2 ring-gold"
                   aria-hidden="true"
                 />
                 <span className="inline-block rounded-full bg-sandalwood px-3 py-1 text-xs font-bold text-maroon border border-gold/35">

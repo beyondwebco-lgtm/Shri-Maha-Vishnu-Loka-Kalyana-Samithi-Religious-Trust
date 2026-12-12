@@ -117,7 +117,7 @@ export function GalleryGrid({ maxItems }: { maxItems?: number }) {
                 </figcaption>
               </div>
             </div>
-            <div className="p-3.5 sm:hidden">
+            <div className="p-3.5 lg:hidden">
               <span className="text-[11px] font-semibold text-saffron-deep">
                 {item.categoryLabelTe}
               </span>
@@ -180,11 +180,18 @@ export function GalleryGrid({ maxItems }: { maxItems?: number }) {
               className="relative max-w-4xl w-full flex flex-col items-center"
               onClick={(e) => e.stopPropagation()}
             >
-              <img
-                src={activeItem.image}
-                alt={activeItem.altTe}
-                className="max-h-[75vh] w-auto max-w-full rounded-xl object-contain border border-gold/40 shadow-2xl"
-              />
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeItem.id}
+                  src={activeItem.image}
+                  alt={activeItem.altTe}
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                  className="max-h-[75vh] w-auto max-w-full rounded-xl object-contain border border-gold/40 shadow-2xl"
+                />
+              </AnimatePresence>
               <div className="mt-4 text-center text-ivory max-w-2xl px-4">
                 <span className="text-xs font-semibold text-gold-soft">
                   {activeItem.categoryLabelTe} •{" "}

@@ -86,7 +86,7 @@ export function SiteFooter() {
           </div>
 
           {/* Contact Details */}
-          <div className="lg:col-span-4 space-y-3.5">
+          <div className="md:col-span-2 lg:col-span-4 space-y-3.5">
             <h3 className="font-serif text-base font-bold text-gold-soft mb-4 border-b border-gold/30 pb-2">
               సంప్రదింపు వివరాలు
             </h3>

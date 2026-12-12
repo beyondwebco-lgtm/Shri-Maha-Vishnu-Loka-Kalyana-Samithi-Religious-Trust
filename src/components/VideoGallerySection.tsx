@@ -1,12 +1,22 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Play, X, Calendar } from "lucide-react";
 import { VIDEOS, TrustVideo } from "@/data/videos";
 
 export function VideoGallerySection({ maxItems }: { maxItems?: number }) {
   const [activeVideo, setActiveVideo] = useState<TrustVideo | null>(null);
   const items = maxItems ? VIDEOS.slice(0, maxItems) : VIDEOS;
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveVideo(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeVideo]);
 
   return (
     <div>
@@ -65,46 +75,56 @@ export function VideoGallerySection({ maxItems }: { maxItems?: number }) {
       </div>
 
       {/* Click-to-Play Video Modal */}
-      {activeVideo && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeVideo.titleTe}
-          onClick={() => setActiveVideo(null)}
-        >
-          <div
-            className="relative w-full max-w-3xl rounded-2xl bg-maroon-deep border border-gold/50 overflow-hidden shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {activeVideo && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeVideo.titleTe}
+            onClick={() => setActiveVideo(null)}
           >
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-gold/25">
-              <h3 className="font-serif text-base sm:text-lg font-bold text-gold-soft pr-4">
-                {activeVideo.titleTe}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setActiveVideo(null)}
-                aria-label="వీడియో మూసివేయండి"
-                className="rounded-full bg-white/10 p-2 text-ivory hover:bg-white/20 transition-colors"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="bg-black">
-              <video
-                src={activeVideo.videoUrl}
-                poster={activeVideo.thumbnail}
-                controls
-                autoPlay
-                playsInline
-                className="w-full max-h-[70vh]"
-              >
-                మీ బ్రౌజర్ వీడియో ప్లేబ్యాక్‌కు మద్దతు ఇవ్వదు.
-              </video>
-            </div>
-          </div>
-        </div>
-      )}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full max-w-3xl rounded-2xl bg-maroon-deep border border-gold/50 overflow-hidden shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-gold/25">
+                <h3 className="font-serif text-base sm:text-lg font-bold text-gold-soft pr-4">
+                  {activeVideo.titleTe}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(null)}
+                  aria-label="వీడియో మూసివేయండి"
+                  className="rounded-full bg-white/10 p-2 text-ivory hover:bg-white/20 transition-colors"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <div className="bg-black">
+                <video
+                  src={activeVideo.videoUrl}
+                  poster={activeVideo.thumbnail}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="w-full max-h-[70vh]"
+                >
+                  మీ బ్రౌజర్ వీడియో ప్లేబ్యాక్‌కు మద్దతు ఇవ్వదు.
+                </video>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
