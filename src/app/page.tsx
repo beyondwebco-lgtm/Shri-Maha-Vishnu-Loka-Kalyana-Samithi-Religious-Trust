@@ -15,10 +15,14 @@ import {
 import { HeroSection } from "@/components/HeroSection";
 import {
   SectionHeader,
-  ShankhaChakraDivider,
   LotusBadge,
 } from "@/components/SacredMotifs";
 import { FadeInSection, StaggerCard } from "@/components/MotionPrimitives";
+import {
+  ScrollQuoteBanner,
+  ScrollTimelineContainer,
+  ImageScrollReveal,
+} from "@/components/ScrollTransitions";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { NewsSection } from "@/components/NewsSection";
 import { VideoGallerySection } from "@/components/VideoGallerySection";
@@ -51,7 +55,7 @@ export default function HomePage() {
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <FadeInSection className="lg:col-span-5">
+            <ImageScrollReveal className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden border-2 border-gold/50 shadow-xl bg-sandalwood-light p-2">
                 <img
                   src="/images/spiritual/ttd-ratham-kalyanam.webp"
@@ -63,7 +67,7 @@ export default function HomePage() {
                   <span>రి.నెం: {TRUST_INFO.registrationNumber}</span>
                 </div>
               </div>
-            </FadeInSection>
+            </ImageScrollReveal>
 
             <FadeInSection delay={0.1} className="lg:col-span-7 space-y-4">
               {TRUST_INFO.aboutParagraphsTe.slice(0, 3).map((para, idx) => (
@@ -368,32 +372,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 07: Spiritual Quote Banner */}
-      <section className="relative py-16 sm:py-20 bg-maroon-deep text-ivory overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-20 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url('/images/spiritual/mahalakshmi-yagam.webp')",
-          }}
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 mandala-backdrop"
-          aria-hidden="true"
-        />
-        <FadeInSection className="relative mx-auto max-w-4xl px-4 sm:px-6 text-center">
-          <ShankhaChakraDivider light />
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-gold-soft mt-3">
-            లోకాః సమస్తాః సుఖినో భవంతు
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-sandalwood leading-relaxed max-w-2xl mx-auto">
-            ప్రపంచంలోని సమస్త జీవులు సుఖశాంతులతో జీవించాలని ఆకాంక్షిస్తూ,
-            ధర్మం మరియు సేవా మార్గంలో ముందుకు సాగుదాం.
-          </p>
-          <ShankhaChakraDivider light className="mt-6" />
-        </FadeInSection>
-      </section>
+      {/* Section 07: Spiritual Quote Banner (Scroll Parallax) */}
+      <ScrollQuoteBanner />
 
       {/* Section 08: Trust Journey */}
       <section id="journey" className="py-16 sm:py-20 bg-ivory">
@@ -404,7 +384,7 @@ export default function HomePage() {
             subtitleTe="ధార్మిక ట్రస్ట్ స్థాపన నుండి నేటి వరకు సాధించిన ప్రధాన మైలురాళ్లు"
           />
 
-          <div className="relative pl-7 sm:pl-10 border-l-2 border-gold/60 space-y-8">
+          <ScrollTimelineContainer>
             {TRUST_JOURNEY.map((milestone, idx) => (
               <StaggerCard
                 key={milestone.id}
@@ -412,7 +392,7 @@ export default function HomePage() {
                 className="relative temple-card rounded-2xl p-5 sm:p-6"
               >
                 <span
-                  className="absolute -left-[37px] sm:-left-[49px] top-6 h-4 w-4 rounded-full bg-saffron border-4 border-ivory ring-2 ring-gold"
+                  className="absolute -left-[35px] sm:-left-[47px] top-6 h-4 w-4 rounded-full bg-saffron border-4 border-ivory ring-2 ring-gold"
                   aria-hidden="true"
                 />
                 <span className="inline-block rounded-full bg-sandalwood px-3 py-1 text-xs font-bold text-maroon border border-gold/35">
@@ -426,7 +406,7 @@ export default function HomePage() {
                 </p>
               </StaggerCard>
             ))}
-          </div>
+          </ScrollTimelineContainer>
         </div>
       </section>
 

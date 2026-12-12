@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingActions } from "@/components/FloatingActions";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import { PageTransition } from "@/components/PageTransition";
+import { ScrollProgressBar } from "@/components/ScrollTransitions";
 import { TRUST_INFO } from "@/data/trust";
 import { CONTACT_INFO } from "@/data/contact";
 
@@ -106,6 +107,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <MotionProvider>
+          <ScrollProgressBar />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-maroon focus:px-4 focus:py-2 focus:text-white"

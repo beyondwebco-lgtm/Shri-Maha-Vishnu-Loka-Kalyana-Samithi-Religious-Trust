@@ -1,8 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { ArrowRight, HeartHandshake, Sparkles } from "lucide-react";
 import { TRUST_INFO } from "@/data/trust";
 
@@ -18,6 +24,13 @@ const GOLDEN_PARTICLES = [
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const shouldReduceMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const bgParallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const contentParallaxY = useTransform(scrollYProgress, [0, 1], ["0px", "-22px"]);
   const slides = TRUST_INFO.heroSlides;
 
   useEffect(() => {
@@ -32,11 +45,15 @@ export function HeroSection() {
 
   return (
     <section
+      ref={heroRef}
       aria-label="ప్రధాన ఆధ్యాత్మిక పరిచయ విభాగం"
       className="relative min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden bg-maroon-deep text-ivory"
     >
-      {/* Background Slideshow — seamless crossfade with no dark flash */}
-      <div className="absolute inset-0 bg-maroon-deep">
+      {/* Background Slideshow — seamless crossfade with scroll parallax */}
+      <motion.div
+        style={{ y: shouldReduceMotion ? 0 : bgParallaxY }}
+        className="absolute inset-0 bg-maroon-deep"
+      >
         <AnimatePresence initial={false}>
           <motion.img
             key={currentSlide.src}
@@ -57,7 +74,7 @@ export function HeroSection() {
               "linear-gradient(105deg, rgba(61, 20, 24, 0.92) 0%, rgba(88, 0, 22, 0.78) 52%, rgba(61, 36, 21, 0.65) 100%)",
           }}
         />
-      </div>
+      </motion.div>
 
       {/* Subtle Golden Particles */}
       {!shouldReduceMotion && (
@@ -96,7 +113,10 @@ export function HeroSection() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl w-full px-6 sm:px-8 lg:px-10 py-14 sm:py-20">
+      <motion.div
+        style={{ y: shouldReduceMotion ? 0 : contentParallaxY }}
+        className="relative z-10 mx-auto max-w-7xl w-full px-6 sm:px-8 lg:px-10 py-14 sm:py-20"
+      >
         <div className="max-w-3xl">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
@@ -185,7 +205,7 @@ export function HeroSection() {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
