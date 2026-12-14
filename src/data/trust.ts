@@ -128,12 +128,6 @@ export const TRUST_MEMBERS: TrustMember[] = [
     image: "/images/founder/trustee-devakidevi.webp",
     verification: LEADERS_PAGE_SOURCE,
   },
-  {
-    id: "manjuluri-srinivasa-rao",
-    nameTe: "శ్రీ మంజులూరి శ్రీనివాసరావు గారు",
-    roleTe: "సమితి కార్యదర్శి (సెక్రటరీ)",
-    verification: LEADERS_PAGE_SOURCE,
-  },
 ];
 
 export const TRUST_JOURNEY: TrustMilestone[] = [
