@@ -3,8 +3,7 @@ import React from "react";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { SectionHeader } from "@/components/SacredMotifs";
 import { ContactSectionBlock } from "@/components/ContactSectionBlock";
-import { BankDetailsCard } from "@/components/BankDetailsCard";
-import { QRDonationCard } from "@/components/QRDonationCard";
+import { BankAndQrStack } from "@/components/BankAndQrStack";
 
 export const metadata: Metadata = {
   title: "సంప్రదించండి",
@@ -31,14 +30,7 @@ export default function ContactPage() {
               titleTe="మహా అన్నప్రసాద వితరణకు మీ సహకారం అందించండి"
               subtitleTe="ట్రస్ట్ బ్యాంకు ఖాతా మరియు విరాళాల సంప్రదింపు వివరాలు"
             />
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-7">
-                <BankDetailsCard />
-              </div>
-              <div className="lg:col-span-5">
-                <QRDonationCard />
-              </div>
-            </div>
+            <BankAndQrStack />
           </div>
         </div>
       </section>

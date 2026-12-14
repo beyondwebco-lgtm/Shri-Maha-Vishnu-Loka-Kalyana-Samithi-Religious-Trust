@@ -31,6 +31,7 @@ export interface DonationDetails {
   noticeImage: string;
   noticeAltTe: string;
   officialQrPath: string;
+  qrMerchantNameTe: string;
   qrPendingNoticeTe: string;
   supportedUpiAppsTe: string[];
   bankName: string;
@@ -48,7 +49,7 @@ export interface DonationDetails {
 export const DONATION_INFO: DonationDetails = {
   hasVerifiedTaxDetails: true,
   hasBankTransferDetails: true,
-  hasOfficialQrCode: false,
+  hasOfficialQrCode: true,
   hasFcraApproval: TRUST_INFO.hasFcraApproval,
   fcraRegistrationNumber: null,
   fcraTitleTe: "FCRA అనుమతి (విదేశీ విరాళాలు)",
@@ -66,8 +67,9 @@ export const DONATION_INFO: DonationDetails = {
   noticeAltTe:
     "శ్రీ మహావిష్ణు లోకకళ్యాణ సమితి రిజిస్ట్రేషన్ నెంబర్, పాన్ మరియు 80G పన్ను మినహాయింపు అధికారిక ప్రకటన",
   officialQrPath: "/images/donations/trust-upi-qr.png",
+  qrMerchantNameTe: "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి (SRI MAHAVISHNU LOKAKALYAN)",
   qrPendingNoticeTe: "విరాళాల వివరాల కోసం సంప్రదించండి: 8309116041",
-  supportedUpiAppsTe: ["PhonePe", "Google Pay", "Paytm", "BHIM"],
+  supportedUpiAppsTe: ["BHIM | UPI", "PhonePe", "Google Pay", "Paytm", "BharatQR"],
   bankName: "యాక్సిస్ బ్యాంక్",
   accountHolderName: "మారేపల్లి శ్రీనివాసాచార్యులు",
   accountNumber: "922010022036630",

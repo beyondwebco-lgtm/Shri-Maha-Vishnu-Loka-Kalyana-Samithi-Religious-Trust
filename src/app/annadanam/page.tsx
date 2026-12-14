@@ -8,8 +8,7 @@ import {
   PitruAnnadanamSection,
   YourSupportSection,
 } from "@/components/PushkaramServicesSection";
-import { QRDonationCard } from "@/components/QRDonationCard";
-import { BankDetailsCard } from "@/components/BankDetailsCard";
+import { BankAndQrStack } from "@/components/BankAndQrStack";
 import { DonorRegistrationForm } from "@/components/DonorRegistrationForm";
 
 export const metadata: Metadata = {
@@ -89,14 +88,7 @@ export default function AnnadanamPage() {
             eyebrowTe="విరాళం & నమోదు"
             titleTe="విరాళం అందించి వివరాలు పంపండి"
           />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7">
-              <BankDetailsCard />
-            </div>
-            <div className="lg:col-span-5">
-              <QRDonationCard />
-            </div>
-          </div>
+          <BankAndQrStack />
           <div className="max-w-4xl mx-auto">
             <DonorRegistrationForm />
           </div>

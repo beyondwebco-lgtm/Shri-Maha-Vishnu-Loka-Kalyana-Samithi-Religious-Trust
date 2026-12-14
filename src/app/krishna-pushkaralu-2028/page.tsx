@@ -10,8 +10,7 @@ import {
   YourSupportSection,
 } from "@/components/PushkaramServicesSection";
 import { AnnadanamCalculator } from "@/components/AnnadanamCalculator";
-import { QRDonationCard } from "@/components/QRDonationCard";
-import { BankDetailsCard } from "@/components/BankDetailsCard";
+import { BankAndQrStack } from "@/components/BankAndQrStack";
 import { DonorRegistrationForm } from "@/components/DonorRegistrationForm";
 import { PUSHKARAM_2028_DATA } from "@/data/pushkaram2028";
 
@@ -110,14 +109,7 @@ export default function KrishnaPushkaralu2028Page() {
             eyebrowTe="విరాళాల సేకరణ & నమోదు"
             titleTe="విరాళం అందించి మీ వివరాలను తెలియజేయండి"
           />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7">
-              <BankDetailsCard />
-            </div>
-            <div className="lg:col-span-5">
-              <QRDonationCard />
-            </div>
-          </div>
+          <BankAndQrStack />
           <div className="max-w-4xl mx-auto">
             <DonorRegistrationForm />
           </div>

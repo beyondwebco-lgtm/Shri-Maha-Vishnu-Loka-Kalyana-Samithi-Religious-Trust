@@ -26,8 +26,7 @@ export function QRDonationCard({
   const [copied, setCopied] = useState(false);
   const [enlarged, setEnlarged] = useState(false);
 
-  const hasOfficialQr =
-    DONATION_INFO.hasOfficialQrCode && Boolean(DONATION_INFO.upiId);
+  const hasOfficialQr = DONATION_INFO.hasOfficialQrCode;
 
   const handleCopyUpi = async () => {
     if (!DONATION_INFO.upiId) return;
@@ -77,47 +76,53 @@ export function QRDonationCard({
       {/* QR Code Area: Verified Official QR or Pending Official Notice */}
       {hasOfficialQr ? (
         <div className="flex flex-col items-center space-y-4">
-          <div className="rounded-2xl border-2 border-gold bg-white p-3 shadow-sm">
+          <div className="rounded-2xl border-2 border-gold bg-white p-2.5 sm:p-3 shadow-md">
             <img
               src={DONATION_INFO.officialQrPath}
-              alt={`${DONATION_INFO.accountHolderName} అధికారిక యూపీఐ క్యూఆర్ కోడ్`}
-              className="h-48 w-48 sm:h-56 sm:w-56 object-contain"
+              alt={`${DONATION_INFO.qrMerchantNameTe} అధికారిక యాక్సిస్ బ్యాంక్ యూపీఐ మరియు భారత్ క్యూఆర్ కోడ్`}
+              className="w-full max-w-[320px] sm:max-w-[360px] h-auto rounded-xl object-contain"
             />
           </div>
 
           <div className="w-full rounded-xl bg-sandalwood-light p-3.5 border border-gold/35 text-center space-y-1.5 text-sm">
             <p className="text-xs font-semibold text-brown-muted">
-              ట్రస్ట్ ఖాతాదారుని పేరు
+              ట్రస్ట్ / మర్చంట్ పేరు
             </p>
             <p className="font-bold text-maroon">
-              {DONATION_INFO.accountHolderName}
+              {DONATION_INFO.qrMerchantNameTe}
             </p>
-            <p className="text-xs font-semibold text-brown-muted pt-1">
-              యూపీఐ ఐడీ
-            </p>
-            <p className="font-bold text-brown break-all">
-              {DONATION_INFO.upiId}
-            </p>
+            {DONATION_INFO.upiId && (
+              <>
+                <p className="text-xs font-semibold text-brown-muted pt-1">
+                  యూపీఐ ఐడీ
+                </p>
+                <p className="font-bold text-brown break-all">
+                  {DONATION_INFO.upiId}
+                </p>
+              </>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
-            <button
-              type="button"
-              onClick={handleCopyUpi}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-sandalwood px-4 py-2.5 text-xs sm:text-sm font-bold text-maroon border border-gold/50 hover:bg-gold/25 transition-colors"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-4 w-4 text-green-700" />
-                  <span>కాపీ చేయబడింది</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4" />
-                  <span>యూపీఐ ఐడీని కాపీ చేయండి</span>
-                </>
-              )}
-            </button>
+            {DONATION_INFO.upiId && (
+              <button
+                type="button"
+                onClick={handleCopyUpi}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-sandalwood px-4 py-2.5 text-xs sm:text-sm font-bold text-maroon border border-gold/50 hover:bg-gold/25 transition-colors"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4 text-green-700" />
+                    <span>కాపీ చేయబడింది</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" />
+                    <span>యూపీఐ ఐడీని కాపీ చేయండి</span>
+                  </>
+                )}
+              </button>
+            )}
 
             {upiDeepLink && (
               <a
@@ -132,19 +137,37 @@ export function QRDonationCard({
             <button
               type="button"
               onClick={() => setEnlarged(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-brown border border-gold/40 hover:bg-sandalwood-light transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-xs sm:text-sm font-bold text-ivory border border-gold/60 hover:bg-maroon-deep transition-colors"
             >
-              <Maximize2 className="h-4 w-4 text-maroon" />
+              <Maximize2 className="h-4 w-4 text-gold-soft" />
               <span>క్యూఆర్ కోడ్‌ను పెద్దదిగా చూడండి</span>
             </button>
 
             <a
               href={DONATION_INFO.officialQrPath}
               download="trust-upi-qr.png"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-brown border border-gold/40 hover:bg-sandalwood-light transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-brown border border-gold/50 hover:bg-sandalwood-light transition-colors"
             >
               <Download className="h-4 w-4 text-maroon" />
               <span>క్యూఆర్ కోడ్‌ను భద్రపరచుకోండి</span>
+            </a>
+
+            <a
+              href={`tel:+${CONTACT_INFO.primaryPhoneDigits}`}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-sandalwood-light px-4 py-2.5 text-xs sm:text-sm font-bold text-maroon border border-gold/40 hover:bg-sandalwood transition-colors"
+            >
+              <Phone className="h-4 w-4 text-maroon" />
+              <span>ఫోన్ ద్వారా సంప్రదించండి</span>
+            </a>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#15803D] transition-colors"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>వాట్సాప్ సహాయం</span>
             </a>
           </div>
         </div>
@@ -240,12 +263,12 @@ export function QRDonationCard({
                 <X className="h-5 w-5" />
               </button>
               <h4 className="font-serif text-lg font-bold text-maroon pr-6">
-                {DONATION_INFO.accountHolderName}
+                {DONATION_INFO.qrMerchantNameTe}
               </h4>
               <img
                 src={DONATION_INFO.officialQrPath}
-                alt="అధికారిక యూపీఐ క్యూఆర్ కోడ్"
-                className="mx-auto w-72 h-72 object-contain"
+                alt="అధికారిక యాక్సిస్ బ్యాంక్ యూపీఐ మరియు భారత్ క్యూఆర్ కోడ్"
+                className="mx-auto w-full max-w-sm max-h-[70vh] rounded-xl object-contain"
               />
               {DONATION_INFO.upiId && (
                 <p className="text-sm font-bold text-brown break-all">

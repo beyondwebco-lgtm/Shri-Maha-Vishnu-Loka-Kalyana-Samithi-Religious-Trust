@@ -2,8 +2,7 @@ import React from "react";
 import { ShieldCheck, Globe, Phone, MessageCircle } from "lucide-react";
 import { DONATION_INFO } from "@/data/donations";
 import { CONTACT_INFO } from "@/data/contact";
-import { QRDonationCard } from "./QRDonationCard";
-import { BankDetailsCard } from "./BankDetailsCard";
+import { BankAndQrStack } from "./BankAndQrStack";
 
 export function DonationSection() {
   if (!DONATION_INFO.hasVerifiedTaxDetails) return null;
@@ -14,15 +13,8 @@ export function DonationSection() {
 
   return (
     <div className="space-y-8">
-      {/* Row 1: Verified Bank Account Details + Official QR Donation Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7">
-          <BankDetailsCard />
-        </div>
-        <div className="lg:col-span-5">
-          <QRDonationCard />
-        </div>
-      </div>
+      {/* Row 1: Verified Bank Account Details + Official QR Donation Card Below */}
+      <BankAndQrStack />
 
       {/* Row 2: Verified Registration, 80G, PAN, FCRA & Official Notice */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
