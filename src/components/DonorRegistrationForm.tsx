@@ -129,7 +129,7 @@ export function DonorRegistrationForm() {
             htmlFor="donor-full-name"
             className="block text-sm font-semibold text-brown mb-1.5"
           >
-            మీ పూర్తి పేరు <span className="text-maroon">*</span>
+            దాత పేరు <span className="text-maroon">*</span>
           </label>
           <input
             id="donor-full-name"
@@ -165,14 +165,14 @@ export function DonorRegistrationForm() {
             htmlFor="donor-village"
             className="block text-sm font-semibold text-brown mb-1.5"
           >
-            మీ గ్రామం లేదా ప్రాంతం <span className="text-maroon">*</span>
+            గ్రామం లేదా ప్రాంతం <span className="text-maroon">*</span>
           </label>
           <input
             id="donor-village"
             type="text"
             value={village}
             onChange={(e) => setVillage(e.target.value)}
-            placeholder="ఉదా: హనుమాన్ జంక్షన్"
+            placeholder="ఉదా: బాపులపాడు / హనుమాన్ జంక్షన్"
             required
             className="w-full rounded-xl border border-gold/50 bg-white px-4 py-3 text-sm sm:text-base text-brown focus:border-maroon focus:outline-none focus:ring-2 focus:ring-gold/40"
           />
@@ -200,7 +200,7 @@ export function DonorRegistrationForm() {
             htmlFor="donor-annadanam-name"
             className="block text-sm font-semibold text-brown mb-1.5"
           >
-            ఎవరి పేరు మీద అన్నదానం చేయాలనుకుంటున్నారు?{" "}
+            ఎవరి స్మరణార్థం అన్నదానం చేయాలనుకుంటున్నారు?{" "}
             <span className="text-maroon">*</span>
           </label>
           <input
@@ -237,7 +237,7 @@ export function DonorRegistrationForm() {
             htmlFor="donor-txn"
             className="block text-sm font-semibold text-brown mb-1.5"
           >
-            చెల్లింపు లావాదేవీ సంఖ్య (ఐచ్ఛికం)
+            చెల్లింపు లావాదేవీ సంఖ్య
           </label>
           <input
             id="donor-txn"
@@ -296,7 +296,7 @@ export function DonorRegistrationForm() {
         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-maroon px-8 py-3.5 text-base font-bold text-ivory shadow-md border border-gold/60 hover:bg-maroon-deep transition-colors"
       >
         <Send className="h-4 w-4 text-gold-soft" />
-        <span>వివరాలను పంపండి</span>
+        <span>విరాళం వివరాలను పంపండి</span>
       </button>
     </form>
   );

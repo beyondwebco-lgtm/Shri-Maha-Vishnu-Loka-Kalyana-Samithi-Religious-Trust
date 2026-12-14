@@ -20,18 +20,19 @@ export interface DonationDetails {
   officialQrPath: string;
   qrPendingNoticeTe: string;
   supportedUpiAppsTe: string[];
-  // Unverified fields remain null until provided officially by the trust
-  bankName: string | null;
+  bankName: string;
   accountHolderName: string;
-  accountNumber: string | null;
-  ifscCode: string | null;
+  accountNumber: string;
+  ifscCode: string;
+  contactNumber: string;
+  bankAuthorizationNoteTe: string;
   upiId: string | null;
   verification: SourceMetadata;
 }
 
 export const DONATION_INFO: DonationDetails = {
   hasVerifiedTaxDetails: true,
-  hasBankTransferDetails: false,
+  hasBankTransferDetails: true,
   hasOfficialQrCode: false,
   hasFcraApproval: TRUST_INFO.hasFcraApproval,
   fcraRegistrationNumber: null,
@@ -52,10 +53,16 @@ export const DONATION_INFO: DonationDetails = {
   officialQrPath: "/images/donations/trust-upi-qr.png",
   qrPendingNoticeTe: "విరాళాల వివరాల కోసం సంప్రదించండి: 8309116041",
   supportedUpiAppsTe: ["PhonePe", "Google Pay", "Paytm", "BHIM"],
-  bankName: null,
-  accountHolderName: TRUST_INFO.nameTe,
-  accountNumber: null,
-  ifscCode: null,
+  bankName: "యాక్సిస్ బ్యాంక్",
+  accountHolderName: "మారేపల్లి శ్రీనివాసాచార్యులు",
+  accountNumber: "922010022036630",
+  ifscCode: "UTIB0004570",
+  contactNumber: "8309116041",
+  bankAuthorizationNoteTe:
+    "ఈ ఖాతా ట్రస్ట్ వ్యవస్థాపకులు మరియు చైర్మన్ శ్రీ మారేపల్లి శ్రీనివాసాచార్యులు గారి పేరుతో ఉన్నప్పటికీ, శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి ధార్మిక ట్రస్ట్ తరఫున విరాళాలు స్వీకరించడానికి అధికారికంగా ధృవీకరించబడింది. సందేహాలకు 8309116041 కు సంప్రదించవచ్చు.",
   upiId: null,
-  verification: LEADERS_PAGE_SOURCE,
+  verification: {
+    ...LEADERS_PAGE_SOURCE,
+    date: "2026-12-15",
+  },
 };

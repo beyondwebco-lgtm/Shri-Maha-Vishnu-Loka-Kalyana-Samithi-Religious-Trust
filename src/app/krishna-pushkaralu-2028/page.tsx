@@ -11,6 +11,7 @@ import {
 } from "@/components/PushkaramServicesSection";
 import { AnnadanamCalculator } from "@/components/AnnadanamCalculator";
 import { QRDonationCard } from "@/components/QRDonationCard";
+import { BankDetailsCard } from "@/components/BankDetailsCard";
 import { DonorRegistrationForm } from "@/components/DonorRegistrationForm";
 import { PUSHKARAM_2028_DATA } from "@/data/pushkaram2028";
 
@@ -102,20 +103,23 @@ export default function KrishnaPushkaralu2028Page() {
         </div>
       </section>
 
-      {/* QR Code & Donor Registration */}
+      {/* Bank Details, QR Code & Donor Registration */}
       <section className="py-16 bg-ivory">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
             eyebrowTe="విరాళాల సేకరణ & నమోదు"
             titleTe="విరాళం అందించి మీ వివరాలను తెలియజేయండి"
           />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7">
+              <BankDetailsCard />
+            </div>
             <div className="lg:col-span-5">
               <QRDonationCard />
             </div>
-            <div className="lg:col-span-7">
-              <DonorRegistrationForm />
-            </div>
+          </div>
+          <div className="max-w-4xl mx-auto">
+            <DonorRegistrationForm />
           </div>
         </div>
       </section>

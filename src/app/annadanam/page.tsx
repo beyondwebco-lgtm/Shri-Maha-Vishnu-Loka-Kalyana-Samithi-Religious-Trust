@@ -9,6 +9,7 @@ import {
   YourSupportSection,
 } from "@/components/PushkaramServicesSection";
 import { QRDonationCard } from "@/components/QRDonationCard";
+import { BankDetailsCard } from "@/components/BankDetailsCard";
 import { DonorRegistrationForm } from "@/components/DonorRegistrationForm";
 
 export const metadata: Metadata = {
@@ -81,20 +82,23 @@ export default function AnnadanamPage() {
         </div>
       </section>
 
-      {/* QR + Donor Form */}
+      {/* Bank Details, QR + Donor Form */}
       <section className="py-16 bg-sandalwood-light/60 border-y border-gold/25">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
             eyebrowTe="విరాళం & నమోదు"
             titleTe="విరాళం అందించి వివరాలు పంపండి"
           />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7">
+              <BankDetailsCard />
+            </div>
             <div className="lg:col-span-5">
               <QRDonationCard />
             </div>
-            <div className="lg:col-span-7">
-              <DonorRegistrationForm />
-            </div>
+          </div>
+          <div className="max-w-4xl mx-auto">
+            <DonorRegistrationForm />
           </div>
         </div>
       </section>

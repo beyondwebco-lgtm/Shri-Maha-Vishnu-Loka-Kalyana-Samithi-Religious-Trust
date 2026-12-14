@@ -8,6 +8,7 @@ import { useDonationModal } from "./DonationModalContext";
 import { ANNADANAM_80_DATA } from "@/data/pushkaram2028";
 import { DONATION_INFO } from "@/data/donations";
 import { QRDonationCard } from "./QRDonationCard";
+import { BankDetailsCard } from "./BankDetailsCard";
 
 export function DonationModal() {
   const { isOpen, selectedAmount, setSelectedAmount, closeDonationModal } =
@@ -107,6 +108,9 @@ export function DonationModal() {
                   </p>
                 </div>
               </div>
+
+              {/* Bank Account Details */}
+              <BankDetailsCard compact />
 
               {/* QR & UPI Card */}
               <QRDonationCard amount={selectedAmount} compact />
