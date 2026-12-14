@@ -219,6 +219,66 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     verification: USER_GALLERY_SOURCE,
   },
   {
+    id: "gal-deepotsavam-floral-deities",
+    titleTe:
+      "దీపోత్సవ శోభలో పుష్పాలంకృత శ్రీ భూనీళా సమేత వేంకటేశ్వర స్వామి మూర్తులు",
+    category: "festivals",
+    categoryLabelTe: "ధార్మిక ఉత్సవాలు",
+    image: "/images/gallery/deepotsavam-floral-deities.webp",
+    altTe:
+      "వెలుగుతున్న దీపాల మధ్య పుష్పమాలలతో అలంకరించబడిన శ్రీ వేంకటేశ్వర స్వామి కల్యాణ మూర్తులు",
+    aspect: "portrait",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-deepotsavam-srivari-darshan",
+    titleTe:
+      "లక్ష దీపారాధన మధ్య శ్రీ భూనీళా సమేత శ్రీ వేంకటేశ్వర స్వామి దివ్య దర్శనం",
+    category: "spiritual",
+    categoryLabelTe: "ఆధ్యాత్మిక కార్యక్రమాలు",
+    image: "/images/gallery/deepotsavam-srivari-darshan.webp",
+    altTe:
+      "వరుసగా వెలిగించిన వందలాది దీపాల మధ్య శ్రీవారి దివ్య ఆలంకరణ దర్శనం",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-yagashala-kalasha-seva",
+    titleTe:
+      "యాగశాలలో పూర్ణ కలశంతో మారేపల్లి శ్రీనివాసాచార్యులు గారు మరియు వేద పండితులు",
+    category: "spiritual",
+    categoryLabelTe: "ఆధ్యాత్మిక కార్యక్రమాలు",
+    image: "/images/gallery/yagashala-kalasha-seva.webp",
+    altTe:
+      "వైదిక యాగశాలలో పూర్ణ కలశ పూజ నిర్వహిస్తున్న మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-rural-women-aid",
+    titleTe:
+      "గ్రామీణ ప్రాంతంలోని నిరుపేద మహిళలకు నూతన వస్త్రాలు మరియు నిత్యావసరాల పంపిణీ",
+    category: "social",
+    categoryLabelTe: "సేవా కార్యక్రమాలు",
+    image: "/images/gallery/rural-women-aid-distribution.webp",
+    altTe:
+      "నిరుపేద మహిళలకు సహాయ సామగ్రిని అందజేస్తున్న శ్రీ మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-aditya-school-rice-felicitation",
+    titleTe:
+      "ఆదిత్య బధిర విద్యా శిక్షణా సంస్థకు బియ్యం, తువ్వాళ్లు అందజేసి నిర్వాహకులకు సన్మానం",
+    category: "social",
+    categoryLabelTe: "సేవా కార్యక్రమాలు",
+    image: "/images/gallery/aditya-school-rice-felicitation.webp",
+    altTe:
+      "ఆదిత్య బధిర పాఠశాలలో బియ్యం బస్తాలు, తువ్వాళ్లు అందించి నిర్వాహకులను శాలువాతో సత్కరిస్తున్న దృశ్యం",
+    aspect: "portrait",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
     id: "gal-srivari-kalyanam",
     titleTe: "శ్రీనివాస కల్యాణ మూర్తుల తిరువీధి ఊరేగింపు",
     category: "festivals",
