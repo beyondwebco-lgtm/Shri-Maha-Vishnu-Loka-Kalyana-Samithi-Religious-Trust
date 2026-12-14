@@ -11,6 +11,7 @@ export type GalleryCategory =
 export interface GalleryItem {
   id: string;
   titleTe: string;
+  descriptionTe?: string;
   category: Exclude<GalleryCategory, "all">;
   categoryLabelTe: string;
   image: string;
@@ -276,6 +277,72 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     altTe:
       "ఆదిత్య బధిర పాఠశాలలో బియ్యం బస్తాలు, తువ్వాళ్లు అందించి నిర్వాహకులను శాలువాతో సత్కరిస్తున్న దృశ్యం",
     aspect: "portrait",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-vijayawada-yagam-scholars",
+    titleTe: "యాగశాలలో వైదిక పండితులతో మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    descriptionTe:
+      "విజయవాడ ఇందిరాగాంధీ మున్సిపల్ స్టేడియంలో నిర్వహించినటువంటి యాగం",
+    category: "spiritual",
+    categoryLabelTe: "ఆధ్యాత్మిక కార్యక్రమాలు",
+    image: "/images/gallery/vijayawada-yagam-scholars.webp",
+    altTe:
+      "విజయవాడ ఇందిరాగాంధీ మున్సిపల్ స్టేడియంలో నిర్వహించినటువంటి యాగంలో వైదిక పండితులతో మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-vijayawada-yagam-mandalam",
+    titleTe: "మండలము వద్ద శ్రీవారి ఉత్సవ మూర్తులతో శ్రీనివాసాచార్యులు గారు",
+    descriptionTe:
+      "విజయవాడ ఇందిరాగాంధీ మున్సిపల్ స్టేడియంలో నిర్వహించినటువంటి యాగం",
+    category: "spiritual",
+    categoryLabelTe: "ఆధ్యాత్మిక కార్యక్రమాలు",
+    image: "/images/gallery/vijayawada-yagam-mandalam.webp",
+    altTe:
+      "విజయవాడ ఇందిరాగాంధీ మున్సిపల్ స్టేడియంలో నిర్వహించినటువంటి యాగంలో మండలము వద్ద పూజా వేదిక",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-vijayawada-yagam-acharyulu",
+    titleTe: "యాగశాలలో యజ్ఞాచార్యులు మరియు వేద పండితుల ఆధ్యాత్మిక సమాగమం",
+    descriptionTe:
+      "విజయవాడ ఇందిరాగాంధీ మున్సిపల్ స్టేడియంలో నిర్వహించినటువంటి యాగం",
+    category: "spiritual",
+    categoryLabelTe: "ఆధ్యాత్మిక కార్యక్రమాలు",
+    image: "/images/gallery/vijayawada-yagam-acharyulu.webp",
+    altTe:
+      "విజయవాడ ఇందిరాగాంధీ మున్సిపల్ స్టేడియంలో నిర్వహించినటువంటి యాగంలో వేద పండితులు",
+    aspect: "portrait",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-vijayawada-yagam-poornakumbham",
+    titleTe:
+      "పూర్ణకుంభము వేదిక వద్ద వైదిక బృందంతో మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    descriptionTe:
+      "విజయవాడ ఇందిరాగాంధీ మున్సిపల్ స్టేడియంలో నిర్వహించినటువంటి యాగం",
+    category: "spiritual",
+    categoryLabelTe: "ఆధ్యాత్మిక కార్యక్రమాలు",
+    image: "/images/gallery/vijayawada-yagam-poornakumbham.webp",
+    altTe:
+      "విజయవాడ ఇందిరాగాంధీ మున్సిపల్ స్టేడియంలో నిర్వహించినటువంటి యాగంలో పూర్ణకుంభ వేదిక",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-vijayawada-yagam-deities",
+    titleTe: "పుష్ప, తులసీ అలంకృత శ్రీవారి ఉత్సవ మూర్తుల దివ్య దర్శనం",
+    descriptionTe:
+      "విజయవాడ ఇందిరాగాంధీ మున్సిపల్ స్టేడియంలో నిర్వహించినటువంటి యాగం",
+    category: "spiritual",
+    categoryLabelTe: "ఆధ్యాత్మిక కార్యక్రమాలు",
+    image: "/images/gallery/vijayawada-yagam-deities.webp",
+    altTe:
+      "విజయవాడ ఇందిరాగాంధీ మున్సిపల్ స్టేడియంలో నిర్వహించినటువంటి యాగంలో అలంకరించబడిన శ్రీవారి మూర్తులు",
+    aspect: "landscape",
     verification: USER_GALLERY_SOURCE,
   },
   {

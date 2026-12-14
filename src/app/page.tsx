@@ -601,7 +601,7 @@ export default function HomePage() {
             subtitleTe="శ్రీనివాస కల్యాణాలు, యాగాలు, అన్నదానం మరియు సేవా కార్యక్రమాల అరుదైన చిత్రాలు"
           />
 
-          <GalleryGrid maxItems={21} />
+          <GalleryGrid maxItems={26} />
 
           <div className="mt-10 text-center">
             <Link

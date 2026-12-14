@@ -115,6 +115,11 @@ export function GalleryGrid({ maxItems }: { maxItems?: number }) {
                 <figcaption className="text-sm font-semibold text-ivory leading-snug">
                   {item.titleTe}
                 </figcaption>
+                {item.descriptionTe && (
+                  <p className="text-xs text-sandalwood/90 mt-1 leading-snug">
+                    {item.descriptionTe}
+                  </p>
+                )}
               </div>
             </div>
             <div className="p-3.5 lg:hidden">
@@ -124,6 +129,11 @@ export function GalleryGrid({ maxItems }: { maxItems?: number }) {
               <p className="text-sm font-semibold text-brown mt-0.5 leading-snug">
                 {item.titleTe}
               </p>
+              {item.descriptionTe && (
+                <p className="text-xs text-brown-muted mt-1 leading-snug">
+                  {item.descriptionTe}
+                </p>
+              )}
             </div>
           </motion.figure>
         ))}
@@ -200,6 +210,11 @@ export function GalleryGrid({ maxItems }: { maxItems?: number }) {
                 <p className="mt-1 text-base sm:text-lg font-semibold leading-snug">
                   {activeItem.titleTe}
                 </p>
+                {activeItem.descriptionTe && (
+                  <p className="mt-1.5 text-sm text-sandalwood leading-relaxed">
+                    {activeItem.descriptionTe}
+                  </p>
+                )}
               </div>
             </div>
 
