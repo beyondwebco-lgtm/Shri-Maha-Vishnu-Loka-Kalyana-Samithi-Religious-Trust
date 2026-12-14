@@ -3,6 +3,7 @@ import { LEADERS_PAGE_SOURCE, SourceMetadata, TRUST_INFO } from "./trust";
 export interface DonationDetails {
   hasVerifiedTaxDetails: boolean;
   hasBankTransferDetails: boolean;
+  hasOfficialQrCode: boolean;
   trustNameTe: string;
   registrationNumber: string;
   registrationDateTe: string;
@@ -12,19 +13,22 @@ export interface DonationDetails {
   taxExemptionNoteTe: string;
   noticeImage: string;
   noticeAltTe: string;
+  officialQrPath: string;
+  qrPendingNoticeTe: string;
+  supportedUpiAppsTe: string[];
   // Unverified fields remain null until provided officially by the trust
   bankName: string | null;
-  accountHolderName: string | null;
+  accountHolderName: string;
   accountNumber: string | null;
   ifscCode: string | null;
   upiId: string | null;
-  qrCodeImage: string | null;
   verification: SourceMetadata;
 }
 
 export const DONATION_INFO: DonationDetails = {
   hasVerifiedTaxDetails: true,
   hasBankTransferDetails: false,
+  hasOfficialQrCode: false,
   trustNameTe: TRUST_INFO.nameTe,
   registrationNumber: TRUST_INFO.registrationNumber,
   registrationDateTe: TRUST_INFO.establishedDateTe,
@@ -36,11 +40,13 @@ export const DONATION_INFO: DonationDetails = {
   noticeImage: "/images/news/press-7.webp",
   noticeAltTe:
     "శ్రీ మహావిష్ణు లోకకళ్యాణ సమితి రిజిస్ట్రేషన్ నెంబర్, పాన్ మరియు 80G పన్ను మినహాయింపు అధికారిక ప్రకటన",
+  officialQrPath: "/images/donations/trust-upi-qr.png",
+  qrPendingNoticeTe: "విరాళాల వివరాల కోసం సంప్రదించండి: 8309116041",
+  supportedUpiAppsTe: ["PhonePe", "Google Pay", "Paytm", "BHIM"],
   bankName: null,
-  accountHolderName: null,
+  accountHolderName: TRUST_INFO.nameTe,
   accountNumber: null,
   ifscCode: null,
   upiId: null,
-  qrCodeImage: null,
   verification: LEADERS_PAGE_SOURCE,
 };

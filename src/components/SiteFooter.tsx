@@ -8,7 +8,7 @@ import { ShankhaChakraDivider, FacebookIcon } from "./SacredMotifs";
 
 export function SiteFooter() {
   return (
-    <footer className="relative bg-maroon-deep text-ivory overflow-hidden">
+    <footer className="relative bg-maroon-deep text-ivory overflow-hidden pb-16 md:pb-0">
       <div className="temple-border-top w-full" />
       <div
         className="pointer-events-none absolute inset-0 opacity-20 mandala-backdrop"

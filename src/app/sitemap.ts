@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/founder",
     "/spiritual-activities",
     "/social-services",
+    "/krishna-pushkaralu-2028",
+    "/annadanam",
     "/events",
     "/gallery",
     "/videos",

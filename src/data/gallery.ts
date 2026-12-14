@@ -3,6 +3,7 @@ import { LEADERS_PAGE_SOURCE, SourceMetadata } from "./trust";
 export type GalleryCategory =
   | "all"
   | "spiritual"
+  | "annadanam"
   | "social"
   | "festivals"
   | "special";
@@ -21,6 +22,7 @@ export interface GalleryItem {
 export const GALLERY_FILTERS: { id: GalleryCategory; labelTe: string }[] = [
   { id: "all", labelTe: "అన్ని చిత్రాలు" },
   { id: "spiritual", labelTe: "ఆధ్యాత్మిక కార్యక్రమాలు" },
+  { id: "annadanam", labelTe: "అన్నదాన కార్యక్రమాలు" },
   { id: "social", labelTe: "సేవా కార్యక్రమాలు" },
   { id: "festivals", labelTe: "ధార్మిక ఉత్సవాలు" },
   { id: "special", labelTe: "ప్రత్యేక కార్యక్రమాలు" },
@@ -50,8 +52,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-sravana-annadanam",
     titleTe: "శ్రవణా నక్షత్రం సందర్భంగా 500 మందికి అన్నదానం",
-    category: "social",
-    categoryLabelTe: "సేవా కార్యక్రమాలు",
+    category: "annadanam",
+    categoryLabelTe: "అన్నదాన కార్యక్రమాలు",
     image: "/images/social-services/sravana-annadanam-500.webp",
     altTe: "హనుమాన్ జంక్షన్లో అన్నప్రసాద వితరణ",
     aspect: "landscape",
@@ -140,8 +142,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-annadanam-4",
     titleTe: "అన్నప్రసాద వితరణ కార్యక్రమంలో భక్తులకు వడ్డింపు",
-    category: "social",
-    categoryLabelTe: "సేవా కార్యక్రమాలు",
+    category: "annadanam",
+    categoryLabelTe: "అన్నదాన కార్యక్రమాలు",
     image: "/images/gallery/annadanam-4.webp",
     altTe: "అన్నదాన కార్యక్రమంలో భక్తులకు అన్నప్రసాదం వడ్డిస్తున్న దృశ్యం",
     aspect: "landscape",
@@ -168,20 +170,20 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     verification: LEADERS_PAGE_SOURCE,
   },
   {
-    id: "gal-kalyanam-devotees-1",
-    titleTe: "శ్రీనివాస కల్యాణ మహోత్సవ భక్తుల సందడి",
-    category: "festivals",
-    categoryLabelTe: "ధార్మిక ఉత్సవాలు",
-    image: "/images/gallery/kalyanam-devotees-1.webp",
-    altTe: "శ్రీనివాస కల్యాణ వేడుకలలో పాల్గొన్న భక్తులు",
+    id: "gal-annadanam-gallery-3",
+    titleTe: "హనుమాన్ జంక్షన్ వద్ద ప్రతి నెల అన్నదాన కార్యక్రమం",
+    category: "annadanam",
+    categoryLabelTe: "అన్నదాన కార్యక్రమాలు",
+    image: "/images/social-services/annadanam-gallery-3.webp",
+    altTe: "హనుమాన్ జంక్షన్లో ప్రతి నెల శ్రవణా నక్షత్ర అన్నదానం",
     aspect: "landscape",
     verification: LEADERS_PAGE_SOURCE,
   },
   {
     id: "gal-annadanam-800",
     titleTe: "800 మంది భక్తులకు మహా అన్నప్రసాద వితరణ",
-    category: "social",
-    categoryLabelTe: "సేవా కార్యక్రమాలు",
+    category: "annadanam",
+    categoryLabelTe: "అన్నదాన కార్యక్రమాలు",
     image: "/images/social-services/annadanam-800.webp",
     altTe: "800 మంది భక్తులు అన్నప్రసాదం స్వీకరిస్తున్న దృశ్యం",
     aspect: "landscape",

@@ -7,13 +7,14 @@ import { Menu, X, HeartHandshake } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { HEADER_NAV_ITEMS } from "@/data/navigation";
 import { TRUST_INFO } from "@/data/trust";
-import { DONATION_INFO } from "@/data/donations";
+import { useDonationModal } from "./DonationModalContext";
 
 export function SiteHeader() {
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const mobileOpen = openForPath === pathname;
+  const { openDonationModal } = useDonationModal();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -44,35 +45,35 @@ export function SiteHeader() {
       }`}
     >
       <div className="temple-border-top w-full" />
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-        <div className="flex min-h-[72px] items-center justify-between gap-3 py-2">
+      <div className="mx-auto max-w-[1440px] px-3 sm:px-5 lg:px-6">
+        <div className="flex min-h-[70px] items-center justify-between gap-2 py-2">
           {/* Brand Logo + Telugu Trust Name */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 sm:gap-3 min-w-0 group"
+            className="flex items-center gap-2.5 min-w-0 group shrink-0"
             onClick={() => setOpenForPath(null)}
           >
-            <div className="relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-full border-2 border-gold shadow-sm bg-sandalwood">
+            <div className="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 overflow-hidden rounded-full border-2 border-gold shadow-sm bg-sandalwood">
               <img
                 src={TRUST_INFO.emblemImage}
                 alt={TRUST_INFO.nameTe}
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="min-w-0">
-              <span className="block font-serif text-sm sm:text-base font-bold text-maroon leading-snug group-hover:text-maroon-deep transition-colors">
+            <div className="min-w-0 max-w-[185px] sm:max-w-none">
+              <span className="block font-serif text-xs sm:text-sm 2xl:text-base font-bold text-maroon leading-snug group-hover:text-maroon-deep transition-colors">
                 {TRUST_INFO.shortNameTe}
               </span>
-              <span className="block text-[11px] sm:text-xs font-medium text-brown-muted leading-tight">
+              <span className="hidden sm:block xl:hidden 2xl:block text-[11px] font-medium text-brown-muted leading-tight">
                 ధార్మిక ట్రస్ట్ • హనుమాన్ జంక్షన్
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation (9 Telugu items) */}
           <nav
             aria-label="ప్రధాన నావిగేషన్"
-            className="hidden xl:flex items-center gap-0.5 2xl:gap-1"
+            className="hidden xl:flex items-center gap-0.5"
           >
             {HEADER_NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
@@ -80,7 +81,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-2 2xl:px-3 py-2 rounded-lg text-[13px] 2xl:text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
+                  className={`px-2 2xl:px-2.5 py-2 rounded-lg text-[12.5px] 2xl:text-[13.5px] font-semibold whitespace-nowrap transition-all duration-200 ${
                     active
                       ? "bg-sandalwood text-maroon shadow-xs"
                       : "text-brown hover:bg-sandalwood-light hover:text-maroon"
@@ -92,18 +93,19 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Donation CTA + Mobile Menu Button */}
+          {/* Highlighted Gold Donation CTA + Mobile Menu Button */}
           <div className="flex items-center gap-2 shrink-0">
-            {DONATION_INFO.hasVerifiedTaxDetails && (
-              <Link
-                href="/donate"
-                onClick={() => setOpenForPath(null)}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-maroon to-maroon-deep px-4 py-2 text-xs sm:text-sm font-semibold text-ivory shadow-sm border border-gold/60 hover:from-maroon-deep hover:to-maroon transition-all whitespace-nowrap"
-              >
-                <HeartHandshake className="h-4 w-4 text-gold-soft" />
-                <span>విరాళం అందించండి</span>
-              </Link>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                setOpenForPath(null);
+                openDonationModal(80);
+              }}
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-saffron via-gold to-saffron-deep px-4 py-2 text-xs 2xl:text-sm font-bold text-brown shadow-md border border-maroon/25 hover:brightness-105 active:scale-[0.98] transition-all whitespace-nowrap"
+            >
+              <HeartHandshake className="h-4 w-4 text-maroon" />
+              <span>విరాళం అందించండి</span>
+            </button>
 
             <button
               type="button"
@@ -158,6 +160,20 @@ export function SiteHeader() {
 
               <div className="grid grid-cols-2 gap-2 pt-2 border-t border-gold/25 mt-2">
                 <Link
+                  href="/annadanam"
+                  onClick={() => setOpenForPath(null)}
+                  className="rounded-xl border border-gold/40 bg-sandalwood-light px-3 py-2.5 text-center text-sm font-semibold text-maroon"
+                >
+                  మహా అన్నదానం (₹80)
+                </Link>
+                <Link
+                  href="/donate"
+                  onClick={() => setOpenForPath(null)}
+                  className="rounded-xl border border-gold/40 bg-sandalwood-light px-3 py-2.5 text-center text-sm font-semibold text-maroon"
+                >
+                  విరాళాల పేజీ
+                </Link>
+                <Link
                   href="/events"
                   onClick={() => setOpenForPath(null)}
                   className="rounded-xl border border-gold/40 bg-sandalwood-light px-3 py-2.5 text-center text-sm font-semibold text-maroon"
@@ -180,16 +196,17 @@ export function SiteHeader() {
                 </Link>
               </div>
 
-              {DONATION_INFO.hasVerifiedTaxDetails && (
-                <Link
-                  href="/donate"
-                  onClick={() => setOpenForPath(null)}
-                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-3 text-base font-semibold text-ivory border border-gold/60"
-                >
-                  <HeartHandshake className="h-5 w-5 text-gold-soft" />
-                  <span>విరాళం అందించండి</span>
-                </Link>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setOpenForPath(null);
+                  openDonationModal(80);
+                }}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-saffron to-gold px-4 py-3 text-base font-bold text-brown border border-maroon/25 shadow"
+              >
+                <HeartHandshake className="h-5 w-5 text-maroon" />
+                <span>విరాళం అందించండి</span>
+              </button>
             </nav>
           </motion.div>
         )}

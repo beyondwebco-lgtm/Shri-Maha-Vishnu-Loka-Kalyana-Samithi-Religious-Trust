@@ -9,8 +9,10 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { ArrowRight, HeartHandshake, Sparkles } from "lucide-react";
+import { ArrowRight, HeartHandshake, Sparkles, Utensils } from "lucide-react";
 import { TRUST_INFO } from "@/data/trust";
+import { PUSHKARAM_2028_DATA } from "@/data/pushkaram2028";
+import { useDonationModal } from "./DonationModalContext";
 
 const GOLDEN_PARTICLES = [
   { id: 1, left: "10%", top: "22%", size: 4, delay: 0, duration: 7 },
@@ -24,13 +26,18 @@ const GOLDEN_PARTICLES = [
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const shouldReduceMotion = useReducedMotion();
+  const { openDonationModal } = useDonationModal();
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
   const bgParallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const contentParallaxY = useTransform(scrollYProgress, [0, 1], ["0px", "-22px"]);
+  const contentParallaxY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    ["0px", "-20px"]
+  );
   const slides = TRUST_INFO.heroSlides;
 
   useEffect(() => {
@@ -47,7 +54,7 @@ export function HeroSection() {
     <section
       ref={heroRef}
       aria-label="ప్రధాన ఆధ్యాత్మిక పరిచయ విభాగం"
-      className="relative min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden bg-maroon-deep text-ivory"
+      className="relative min-h-[600px] sm:min-h-[650px] lg:min-h-[700px] flex items-center overflow-hidden bg-maroon-deep text-ivory"
     >
       {/* Background Slideshow — seamless crossfade with scroll parallax */}
       <motion.div
@@ -71,7 +78,7 @@ export function HeroSection() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(105deg, rgba(61, 20, 24, 0.92) 0%, rgba(88, 0, 22, 0.78) 52%, rgba(61, 36, 21, 0.65) 100%)",
+              "linear-gradient(105deg, rgba(61, 20, 24, 0.92) 0%, rgba(88, 0, 22, 0.78) 54%, rgba(61, 36, 21, 0.62) 100%)",
           }}
         />
       </motion.div>
@@ -85,7 +92,7 @@ export function HeroSection() {
           {GOLDEN_PARTICLES.map((p) => (
             <motion.span
               key={p.id}
-              className="absolute rounded-full bg-gold-soft/70 blur-[0.5px]"
+              className="absolute rounded-full bg-gold-soft/75 blur-[0.5px]"
               style={{
                 left: p.left,
                 top: p.top,
@@ -117,92 +124,148 @@ export function HeroSection() {
         style={{ y: shouldReduceMotion ? 0 : contentParallaxY }}
         className="relative z-10 mx-auto max-w-7xl w-full px-6 sm:px-8 lg:px-10 py-14 sm:py-20"
       >
-        <div className="max-w-3xl">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-            className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-maroon/75 backdrop-blur-sm px-4 py-1.5 text-xs sm:text-sm font-semibold text-gold-soft mb-5"
-          >
-            <Sparkles className="h-4 w-4 text-saffron shrink-0" />
-            <span>{TRUST_INFO.nameTe}</span>
-          </motion.div>
-
-          <motion.h1
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08 }}
-            className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold text-ivory leading-[1.32] sm:leading-[1.28]"
-          >
-            ధర్మ పరిరక్షణే మా సంకల్పం
-            <span className="block text-gold-soft mt-1.5">
-              లోక కళ్యాణమే మా లక్ష్యం
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16 }}
-            className="mt-4 font-serif text-lg sm:text-xl font-semibold text-saffron tracking-wide"
-          >
-            “లోకాః సమస్తాః సుఖినో భవంతు”
-          </motion.p>
-
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.24 }}
-            className="mt-4 text-base sm:text-lg text-sandalwood leading-relaxed max-w-2xl"
-          >
-            సనాతన ధర్మ విలువలను పరిరక్షిస్తూ, ఆధ్యాత్మిక చైతన్యాన్ని
-            పెంపొందిస్తూ, సమాజ శ్రేయస్సు కోసం సేవా భావంతో ముందుకు సాగుదాం.
-          </motion.p>
-
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.32 }}
-            className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4"
-          >
-            <Link
-              href="/about"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-saffron px-6 py-3.5 text-sm sm:text-base font-bold text-brown shadow-lg hover:bg-gold-soft active:scale-[0.98] transition-all"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Main Trust Headline & Actions */}
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55 }}
+              className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-maroon/75 backdrop-blur-sm px-4 py-1.5 text-xs sm:text-sm font-semibold text-gold-soft mb-4"
             >
-              <span>మా గురించి తెలుసుకోండి</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/social-services"
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-gold/75 bg-maroon/70 backdrop-blur-sm px-6 py-3.5 text-sm sm:text-base font-semibold text-ivory hover:bg-ivory hover:text-maroon active:scale-[0.98] transition-all"
-            >
-              <HeartHandshake className="h-4 w-4 text-gold-soft" />
-              <span>సేవా కార్యక్రమాలు</span>
-            </Link>
-          </motion.div>
+              <Sparkles className="h-4 w-4 text-saffron shrink-0" />
+              <span>{TRUST_INFO.nameTe}</span>
+            </motion.div>
 
-          {/* Slide Caption & Indicators */}
-          <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-gold/25 pt-4">
-            <p className="text-xs sm:text-sm text-sandalwood/90">
-              {currentSlide.captionTe}
-            </p>
-            <div className="flex items-center gap-2" role="tablist" aria-label="స్లైడ్‌షో చిత్రాలు">
-              {slides.map((slide, idx) => (
-                <button
-                  key={slide.src}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeIndex}
-                  aria-label={`చిత్రం ${idx + 1}: ${slide.captionTe}`}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`h-2.5 rounded-full transition-all ${
-                    idx === activeIndex
-                      ? "w-8 bg-saffron"
-                      : "w-2.5 bg-sandalwood/50 hover:bg-gold-soft"
-                  }`}
-                />
-              ))}
+            <motion.h1
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08 }}
+              className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ivory leading-[1.32] sm:leading-[1.28]"
+            >
+              ధర్మ పరిరక్షణే మా సంకల్పం
+              <span className="block text-gold-soft mt-1.5">
+                లోక కళ్యాణమే మా లక్ష్యం
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.16 }}
+              className="mt-3 font-serif text-lg sm:text-xl font-semibold text-saffron tracking-wide"
+            >
+              “లోకాః సమస్తాః సుఖినో భవంతు”
+            </motion.p>
+
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.22 }}
+              className="mt-3 text-base sm:text-lg text-sandalwood leading-relaxed max-w-2xl"
+            >
+              సనాతన ధర్మ విలువలను పరిరక్షిస్తూ, ఆధ్యాత్మిక చైతన్యాన్ని
+              పెంపొందిస్తూ, సమాజ శ్రేయస్సు కోసం సేవా భావంతో ముందుకు సాగుదాం.
+            </motion.p>
+
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="mt-7 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5"
+            >
+              <button
+                type="button"
+                onClick={() => openDonationModal(80)}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-saffron to-gold px-7 py-3.5 text-sm sm:text-base font-bold text-brown shadow-lg hover:brightness-105 active:scale-[0.98] transition-all"
+              >
+                <HeartHandshake className="h-5 w-5 text-maroon" />
+                <span>విరాళం అందించండి</span>
+              </button>
+              <Link
+                href="/krishna-pushkaralu-2028"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-gold/80 bg-maroon/75 backdrop-blur-sm px-6 py-3.5 text-sm sm:text-base font-semibold text-ivory hover:bg-ivory hover:text-maroon active:scale-[0.98] transition-all"
+              >
+                <span>కార్యక్రమం గురించి తెలుసుకోండి</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </motion.div>
+          </div>
+
+          {/* Right Highlight Card: 2028 Krishna Pushkara Mahotsavam */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.2 }}
+            className="lg:col-span-5"
+          >
+            <div className="rounded-3xl bg-maroon-deep/85 backdrop-blur-md border-2 border-gold/65 p-5 sm:p-7 shadow-2xl space-y-3.5">
+              <div className="inline-flex items-center gap-2 rounded-full bg-saffron/20 border border-saffron/60 px-3.5 py-1 text-xs font-bold text-gold-soft">
+                <Utensils className="h-3.5 w-3.5 text-saffron" />
+                <span>ప్రత్యేక కార్యక్రమం</span>
+              </div>
+
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-gold-soft leading-snug">
+                {PUSHKARAM_2028_DATA.titleTe}
+              </h2>
+
+              <p className="text-sm sm:text-base font-bold text-ivory">
+                {PUSHKARAM_2028_DATA.proposedDatesTe}{" "}
+                <span className="text-xs font-normal text-sandalwood/90">
+                  (ప్రతిపాదిత తేదీలు)
+                </span>
+              </p>
+
+              <p className="text-sm sm:text-base text-sandalwood leading-relaxed">
+                మన ట్రస్టు ఆధ్వర్యంలో మహా అన్నప్రసాద వితరణ
+              </p>
+
+              <div className="rounded-2xl bg-gradient-to-r from-saffron/25 to-gold/20 border border-gold/55 p-4">
+                <p className="font-serif text-lg sm:text-xl font-bold text-gold-soft">
+                  కేవలం ₹80తో ఒక భక్తుడికి అన్నదానం
+                </p>
+                <p className="mt-1 text-xs text-sandalwood/90">
+                  ఒక్క భోజనానికి ₹80 ప్రతిపాదిత వ్యయం ఆధారంగా
+                </p>
+              </div>
+
+              <div className="pt-1 flex flex-wrap gap-3">
+                <Link
+                  href="/annadanam"
+                  className="text-xs sm:text-sm font-bold text-saffron hover:text-gold-soft underline underline-offset-4 transition-colors"
+                >
+                  అన్నదానం వివరాలు & లెక్కింపు →
+                </Link>
+              </div>
             </div>
+          </motion.div>
+        </div>
+
+        {/* Slide Caption & Indicators */}
+        <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-gold/25 pt-4">
+          <p className="text-xs sm:text-sm text-sandalwood/90">
+            {currentSlide.captionTe}
+          </p>
+          <div
+            className="flex items-center gap-2"
+            role="tablist"
+            aria-label="స్లైడ్‌షో చిత్రాలు"
+          >
+            {slides.map((slide, idx) => (
+              <button
+                key={slide.src}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeIndex}
+                aria-label={`చిత్రం ${idx + 1}: ${slide.captionTe}`}
+                onClick={() => setActiveIndex(idx)}
+                className={`h-2.5 rounded-full transition-all ${
+                  idx === activeIndex
+                    ? "w-8 bg-saffron"
+                    : "w-2.5 bg-sandalwood/50 hover:bg-gold-soft"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </motion.div>

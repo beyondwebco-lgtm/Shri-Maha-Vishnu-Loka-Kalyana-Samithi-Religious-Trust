@@ -28,6 +28,15 @@ import { NewsSection } from "@/components/NewsSection";
 import { VideoGallerySection } from "@/components/VideoGallerySection";
 import { DonationSection } from "@/components/DonationSection";
 import { ContactSectionBlock } from "@/components/ContactSectionBlock";
+import { PushkaramCountdown } from "@/components/PushkaramCountdown";
+import { AnnadanamCalculator } from "@/components/AnnadanamCalculator";
+import {
+  PushkaramServicesSection,
+  PitruAnnadanamSection,
+  YourSupportSection,
+} from "@/components/PushkaramServicesSection";
+import { DonorRegistrationForm } from "@/components/DonorRegistrationForm";
+import { PUSHKARAM_2028_DATA } from "@/data/pushkaram2028";
 import { TRUST_INFO, TRUST_JOURNEY } from "@/data/trust";
 import { FOUNDER_DATA } from "@/data/founder";
 import { SPIRITUAL_ACTIVITIES } from "@/data/spiritualActivities";
@@ -44,6 +53,49 @@ export default function HomePage() {
     <>
       {/* Section 01: Spiritual Hero Section */}
       <HeroSection />
+
+      {/* 2028 Krishna Pushkaram Mahotsavam & Countdown Section */}
+      <section
+        id="krishna-pushkaralu-2028"
+        className="py-16 sm:py-20 bg-sandalwood-light/70 border-b border-gold/25"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+          <SectionHeader
+            eyebrowTe={`${PUSHKARAM_2028_DATA.proposedDatesTe} (ప్రతిపాదిత తేదీలు)`}
+            titleTe={PUSHKARAM_2028_DATA.titleTe}
+            subtitleTe={PUSHKARAM_2028_DATA.servicesHeadingTe}
+          />
+
+          <PushkaramCountdown />
+
+          <PushkaramServicesSection />
+
+          <div className="text-center">
+            <Link
+              href="/krishna-pushkaralu-2028"
+              className="inline-flex items-center gap-2 rounded-full bg-maroon px-7 py-3.5 text-sm sm:text-base font-bold text-ivory shadow border border-gold/50 hover:bg-maroon-deep transition-colors"
+            >
+              <span>కృష్ణా పుష్కరాల ప్రత్యేక పేజీని చూడండి</span>
+              <ArrowRight className="h-4 w-4 text-gold-soft" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Maha Annadanam - Rs. 80 Interactive Section & Pitru Smarana */}
+      <section id="annadanam-80" className="py-16 sm:py-20 bg-ivory">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+          <SectionHeader
+            eyebrowTe="2028 పుష్కర మహా అన్నప్రసాద వితరణ"
+            titleTe="మహా అన్నదానం – ₹80 విరాళం"
+            subtitleTe="మీరు ఇచ్చే చిన్న ₹80 సహకారంతో ఒక భక్తుడికి కడుపునిండా అన్నప్రసాదం"
+          />
+
+          <AnnadanamCalculator />
+
+          <PitruAnnadanamSection />
+        </div>
+      </section>
 
       {/* Section 02: About the Trust */}
       <section id="about" className="py-16 sm:py-20 bg-ivory">
@@ -626,16 +678,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 14: Donations */}
+      {/* Section 14: Donations & QR + Donor Registration */}
       <section id="donations" className="py-16 sm:py-20 bg-ivory">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrowTe="సహకారం • పన్ను మినహాయింపు (80G)"
-            titleTe="ధర్మ సేవలో భాగస్వాములు కండి"
-            subtitleTe="ధార్మిక మరియు సేవా కార్యక్రమాలలో మీ వంతు సహకారం అందించి, లోక కళ్యాణానికి తోడ్పడండి."
-          />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+          <div>
+            <SectionHeader
+              eyebrowTe="సహకారం • పన్ను మినహాయింపు (80G)"
+              titleTe="ధర్మ సేవలో భాగస్వాములు కండి"
+              subtitleTe="ధార్మిక మరియు సేవా కార్యక్రమాలలో మీ వంతు సహకారం అందించి, లోక కళ్యాణానికి తోడ్పడండి."
+            />
 
-          <DonationSection />
+            <DonationSection />
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            <DonorRegistrationForm />
+          </div>
+
+          <YourSupportSection />
         </div>
       </section>
 

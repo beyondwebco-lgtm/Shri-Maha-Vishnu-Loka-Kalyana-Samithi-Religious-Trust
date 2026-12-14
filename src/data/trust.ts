@@ -43,6 +43,12 @@ export const TRUST_INFO = {
   officialNoticeImage: "/images/news/press-7.webp",
   heroSlides: [
     {
+      src: "/images/hero/krishna-pushkaram-hero.webp",
+      altTe:
+        "కృష్ణా నది తీరంలో దేవాలయ గోపురాలు, సూర్యోదయం మరియు దీపాల ఆధ్యాత్మిక దృశ్యం",
+      captionTe: "2028 కృష్ణా పుష్కర మహోత్సవం — మహా అన్నప్రసాద సేవా సంకల్పం",
+    },
+    {
       src: "/images/hero/srivari-kalyanam-hero.webp",
       altTe:
         "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి ఆధ్వర్యంలో శ్రీనివాస కల్యాణ మూర్తుల ఊరేగింపు",
