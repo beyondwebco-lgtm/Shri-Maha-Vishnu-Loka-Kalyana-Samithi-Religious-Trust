@@ -412,6 +412,43 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     verification: USER_GALLERY_SOURCE,
   },
   {
+    id: "gal-gajarohana-elephant-garlands",
+    titleTe:
+      "గజారోహణ సన్మాన ఊరేగింపులో పుష్పమాలలతో అలంకరించబడిన మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    descriptionTe: "మాకు జరిగిన గజారోహణ సన్మానం",
+    category: "special",
+    categoryLabelTe: "ప్రత్యేక కార్యక్రమాలు",
+    image: "/images/gallery/gajarohana-elephant-garlands.webp",
+    altTe:
+      "గజారోహణ సన్మానం సందర్భంగా గజరాజుపై ఆశీనులైన మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-ratham-satagopam-blessing",
+    titleTe:
+      "శ్రీవారి స్వర్ణ రథం వద్ద భక్తుడికి శఠగోపం ఆశీర్వాదం అందిస్తున్న మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    category: "spiritual",
+    categoryLabelTe: "ఆధ్యాత్మిక కార్యక్రమాలు",
+    image: "/images/gallery/ratham-satagopam-blessing.webp",
+    altTe:
+      "శ్రీవారి ప్రచార రథంలో భక్తునికి శఠగోపం పెట్టి ఆశీర్వదిస్తున్న మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-jeeyar-swamy-blessings",
+    titleTe:
+      "పూజ్య వైష్ణవ యతీశ్వరుల దివ్య ఆశీస్సులతో మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    category: "special",
+    categoryLabelTe: "ప్రత్యేక కార్యక్రమాలు",
+    image: "/images/gallery/jeeyar-swamy-blessings.webp",
+    altTe:
+      "ఆధ్యాత్మిక కార్యక్రమంలో పూజ్య వైష్ణవ యతీశ్వరులతో మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
     id: "gal-srivari-kalyanam",
     titleTe: "శ్రీనివాస కల్యాణ మూర్తుల తిరువీధి ఊరేగింపు",
     category: "festivals",
