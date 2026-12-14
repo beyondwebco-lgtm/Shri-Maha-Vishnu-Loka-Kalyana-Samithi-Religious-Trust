@@ -47,6 +47,12 @@ export const TRUST_INFO = {
   officialNoticeImage: "/images/news/press-7.webp",
   heroSlides: [
     {
+      src: "/images/hero/krishnamma-pushkaram-annadanam.webp",
+      altTe:
+        "కృష్ణమ్మ తల్లి విగ్రహం, 2028 కృష్ణా పుష్కరాలు, పితృదేవతల స్మరణ మరియు మహా అన్నప్రసాద వితరణ దృశ్యం",
+      captionTe: "కృష్ణమ్మ తల్లి సాక్షిగా 2028 కృష్ణా పుష్కర మహా అన్నప్రసాద వితరణ",
+    },
+    {
       src: "/images/hero/krishna-pushkaram-hero.webp",
       altTe:
         "కృష్ణా నది తీరంలో దేవాలయ గోపురాలు, సూర్యోదయం మరియు దీపాల ఆధ్యాత్మిక దృశ్యం",

@@ -56,21 +56,40 @@ export function HeroSection() {
       aria-label="ప్రధాన ఆధ్యాత్మిక పరిచయ విభాగం"
       className="relative min-h-[600px] sm:min-h-[650px] lg:min-h-[700px] flex items-center overflow-hidden bg-maroon-deep text-ivory"
     >
-      {/* Background Slideshow — seamless crossfade with scroll parallax */}
+      {/* Background Slideshow — seamless crossfade with panoramic scroll & vertical scroll parallax */}
       <motion.div
         style={{ y: shouldReduceMotion ? 0 : bgParallaxY }}
-        className="absolute inset-0 bg-maroon-deep"
+        className="absolute inset-0 bg-maroon-deep overflow-hidden"
       >
         <AnimatePresence initial={false}>
           <motion.img
             key={currentSlide.src}
             src={currentSlide.src}
             alt={currentSlide.altTe}
-            initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={
+              shouldReduceMotion
+                ? false
+                : { opacity: 0, scale: 1.09, x: "-2.5%" }
+            }
+            animate={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : {
+                    opacity: 1,
+                    scale: 1.09,
+                    x: ["-2.5%", "2.5%", "-2.5%"],
+                  }
+            }
             exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            transition={{
+              opacity: { duration: 1.15, ease: [0.22, 1, 0.36, 1] },
+              x: {
+                duration: 18,
+                repeat: Infinity,
+                ease: "easeInOut",
+              },
+            }}
+            className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
           />
         </AnimatePresence>
         {/* Warm Devotional Gradient Overlay for High Text Contrast */}

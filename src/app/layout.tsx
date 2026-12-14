@@ -10,6 +10,7 @@ import { ScrollProgressBar } from "@/components/ScrollTransitions";
 import { DonationModalProvider } from "@/components/DonationModalContext";
 import { DonationModal } from "@/components/DonationModal";
 import { AnnouncementTicker } from "@/components/AnnouncementTicker";
+import { BottomPushkaramBanner } from "@/components/BottomPushkaramBanner";
 import { TRUST_INFO } from "@/data/trust";
 import { CONTACT_INFO } from "@/data/contact";
 
@@ -123,6 +124,7 @@ export default function RootLayout({
             <main id="main-content" className="flex-1 overflow-x-clip">
               <PageTransition>{children}</PageTransition>
             </main>
+            <BottomPushkaramBanner />
             <SiteFooter />
             <FloatingActions />
             <DonationModal />
