@@ -30,6 +30,35 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     verification: LEADERS_PAGE_SOURCE,
   },
   {
+    id: "udayam-dhwani-785-annadanam",
+    publicationTe: "ఉదయం ధ్వని (హనుమాన్ జంక్షన్)",
+    headlineTe: "అన్నదాన సమారాధన — 785 మంది భక్తులకు అన్నప్రసాద వితరణ",
+    summaryTe:
+      "శ్రీ వేంకటేశ్వర స్వామి జన్మ నక్షత్రమైన శ్రవణా నక్షత్రం సందర్భంగా హనుమాన్ జంక్షన్ ఆర్టీసీ బస్టాండ్ వద్ద దాతల సహకారంతో 785 మంది భక్తులకు అన్న సమారాధన నిర్వహించినట్లు ఉదయం ధ్వని పత్రిక ప్రచురించిన వార్త.",
+    dateTe: "డిసెంబర్ 26",
+    sourceUrl:
+      "https://theleaderspage.com/shri-maha-vishnu-loka-kalyana-samithi-religious-trust/",
+    image: "/images/gallery/udayam-dhwani-annadanam.webp",
+    altTe: "785 మంది భక్తులకు అన్నదాన సమారాధనపై ఉదయం ధ్వని వార్తా క్లిప్పింగ్",
+    isClipping: true,
+    verification: LEADERS_PAGE_SOURCE,
+  },
+  {
+    id: "prabhanews-800-annadanam",
+    publicationTe: "ప్రభన్యూస్ (హనుమాన్ జంక్షన్)",
+    headlineTe:
+      "మహావిష్ణు లోకకళ్యాణ సమితి అన్న వితరణ — 800 మంది భక్తులకు ప్రసాదం",
+    summaryTe:
+      "బాపులపాడు మండలం హనుమాన్ జంక్షన్ బస్టాండ్ వద్ద మాఘ శుద్ధ పాడ్యమి మరియు శ్రవణా నక్షత్రాన్ని పురస్కరించుకొని 800 మంది భక్తులకు అన్నప్రసాద వితరణ నిర్వహించినట్లు ప్రభన్యూస్ పత్రికలో వచ్చిన కథనం.",
+    dateTe: "జనవరి 22",
+    sourceUrl:
+      "https://theleaderspage.com/shri-maha-vishnu-loka-kalyana-samithi-religious-trust/",
+    image: "/images/gallery/prabhanews-800-annadanam.webp",
+    altTe: "800 మంది భక్తులకు అన్న వితరణపై ప్రభన్యూస్ వార్తా క్లిప్పింగ్",
+    isClipping: true,
+    verification: LEADERS_PAGE_SOURCE,
+  },
+  {
     id: "andhra-diary-785-annadanam",
     publicationTe: "ఆంధ్రడైరీ (హనుమాన్ జంక్షన్)",
     headlineTe:

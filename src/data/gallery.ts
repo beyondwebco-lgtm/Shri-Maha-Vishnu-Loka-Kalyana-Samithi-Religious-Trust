@@ -28,7 +28,99 @@ export const GALLERY_FILTERS: { id: GalleryCategory; labelTe: string }[] = [
   { id: "special", labelTe: "ప్రత్యేక కార్యక్రమాలు" },
 ];
 
+const USER_GALLERY_SOURCE: SourceMetadata = {
+  source: "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి ట్రస్ట్ అధికారిక చిత్రాలు",
+  sourceUrl:
+    "https://theleaderspage.com/shri-maha-vishnu-loka-kalyana-samithi-religious-trust/",
+  date: "2026-12-15",
+  verified: true,
+};
+
 export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: "gal-srivari-utsava-murtulu",
+    titleTe:
+      "శ్రీ భూనీళా సమేత శ్రీ వేంకటేశ్వర స్వామి కల్యాణ మూర్తుల దివ్య అలంకరణ",
+    category: "spiritual",
+    categoryLabelTe: "ఆధ్యాత్మిక కార్యక్రమాలు",
+    image: "/images/gallery/srivari-utsava-murtulu.webp",
+    altTe:
+      "పుష్ప మాలలు మరియు పట్టు వస్త్రాలతో అలంకరించబడిన శ్రీ భూనీళా సమేత శ్రీ వేంకటేశ్వర స్వామి ఉత్సవ మూర్తులు",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-srivari-ratham-darshan",
+    titleTe:
+      "1,800 గ్రామాలలో రథయాత్ర — స్వర్ణ శోభిత శ్రీవారి రథంలో స్వామివారి దర్శనం",
+    category: "festivals",
+    categoryLabelTe: "ధార్మిక ఉత్సవాలు",
+    image: "/images/gallery/srivari-ratham-darshan.webp",
+    altTe:
+      "స్వర్ణ శోభిత శ్రీవారి రథం ముందు స్వామివారిని దర్శించుకుంటున్న గ్రామస్తులు మరియు భక్తులు",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-garuda-ratham-front",
+    titleTe:
+      "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి గరుడ వాహన శోభిత శ్రీవారి ప్రచార రథం",
+    category: "special",
+    categoryLabelTe: "ప్రత్యేక కార్యక్రమాలు",
+    image: "/images/gallery/garuda-ratham-front.webp",
+    altTe:
+      "మామిడి తోరణాలు మరియు గరుడాళ్వార్ విగ్రహంతో అలంకరించబడిన శ్రీవారి స్వర్ణ రథం",
+    aspect: "portrait",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-sravana-annadanam-serving",
+    titleTe:
+      "ప్రతి నెల శ్రవణా నక్షత్రం రోజున భక్తులకు అన్నప్రసాదం వడ్డిస్తున్న శ్రీనివాసాచార్యులు గారు",
+    category: "annadanam",
+    categoryLabelTe: "అన్నదాన కార్యక్రమాలు",
+    image: "/images/gallery/sravana-annadanam-serving.webp",
+    altTe:
+      "హనుమాన్ జంక్షన్లో ప్రతి నెల శ్రవణా నక్షత్రం రోజున భక్తులకు అన్నప్రసాద వితరణ",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-sravana-annadanam-seva",
+    titleTe:
+      "హనుమాన్ జంక్షన్లో ప్రతి నెల శ్రవణా నక్షత్రం మహా అన్నదాన కార్యక్రమం",
+    category: "annadanam",
+    categoryLabelTe: "అన్నదాన కార్యక్రమాలు",
+    image: "/images/gallery/sravana-annadanam-seva.webp",
+    altTe:
+      "హనుమాన్ జంక్షన్ బస్టాండ్ వద్ద భక్తులకు అన్నదాన ప్రసాదం పంపిణీ చేస్తున్న సమితి సభ్యులు",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-udayam-dhwani-news",
+    titleTe:
+      "‘ఉదయం ధ్వని’ పత్రికా కథనం: 785 మంది భక్తులకు అన్నదాన సమారాధన",
+    category: "annadanam",
+    categoryLabelTe: "అన్నదాన కార్యక్రమాలు",
+    image: "/images/gallery/udayam-dhwani-annadanam.webp",
+    altTe:
+      "785 మంది భక్తులకు అన్నదాన సమారాధనపై ఉదయం ధ్వని దినపత్రికలో ప్రచురించబడిన వార్త",
+    aspect: "square",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
+    id: "gal-prabhanews-800",
+    titleTe:
+      "‘ప్రభన్యూస్’ పత్రికా కథనం: మాఘ శుద్ధ పాడ్యమి & శ్రవణా నక్షత్రం 800 మందికి అన్న వితరణ",
+    category: "annadanam",
+    categoryLabelTe: "అన్నదాన కార్యక్రమాలు",
+    image: "/images/gallery/prabhanews-800-annadanam.webp",
+    altTe:
+      "800 మంది భక్తులకు అన్నప్రసాద వితరణపై ప్రభన్యూస్ దినపత్రికలో వచ్చిన వార్తా కథనం",
+    aspect: "portrait",
+    verification: USER_GALLERY_SOURCE,
+  },
   {
     id: "gal-srivari-kalyanam",
     titleTe: "శ్రీనివాస కల్యాణ మూర్తుల తిరువీధి ఊరేగింపు",
@@ -166,16 +258,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     categoryLabelTe: "ఆధ్యాత్మిక కార్యక్రమాలు",
     image: "/images/gallery/srivari-seva-4.webp",
     altTe: "శ్రీవారి సేవా కార్యక్రమంలో శ్రీ మారేపల్లి శ్రీనివాసాచార్యులు గారు",
-    aspect: "landscape",
-    verification: LEADERS_PAGE_SOURCE,
-  },
-  {
-    id: "gal-annadanam-gallery-3",
-    titleTe: "హనుమాన్ జంక్షన్ వద్ద ప్రతి నెల అన్నదాన కార్యక్రమం",
-    category: "annadanam",
-    categoryLabelTe: "అన్నదాన కార్యక్రమాలు",
-    image: "/images/social-services/annadanam-gallery-3.webp",
-    altTe: "హనుమాన్ జంక్షన్లో ప్రతి నెల శ్రవణా నక్షత్ర అన్నదానం",
     aspect: "landscape",
     verification: LEADERS_PAGE_SOURCE,
   },
