@@ -13,6 +13,17 @@ export interface AchievementItem {
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
+    id: "kalyanam-udayastamana-milestone",
+    titleTe: "1,163 శ్రీనివాస కల్యాణములు & 70+ ఉదయాస్తమాన సేవల మైలురాయి",
+    yearTe: "2013 – నేటి వరకు",
+    categoryTe: "ఆధ్యాత్మిక మైలురాయి",
+    descriptionTe:
+      "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి ధార్మిక ట్రస్ట్ ఆధ్వర్యంలో ఇప్పటివరకు 1,163 శ్రీనివాస కల్యాణములు మరియు 70కి పైగా ఉదయాస్తమాన సేవలను భక్తుల సమక్షంలో దిగ్విజయంగా నిర్వహించారు.",
+    image: "/images/hero/srivari-kalyanam-hero.webp",
+    altTe: "1,163 శ్రీనివాస కల్యాణముల మైలురాయి కార్యక్రమ దృశ్యం",
+    verification: LEADERS_PAGE_SOURCE,
+  },
+  {
     id: "ibp-felicitation",
     titleTe: "ఇండియన్ బ్రాహ్మిన్ పార్లమెంట్ (IBP) సేవా సత్కారం",
     yearTe: "2022",

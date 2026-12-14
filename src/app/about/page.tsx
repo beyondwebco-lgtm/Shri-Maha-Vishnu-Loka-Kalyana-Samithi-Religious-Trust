@@ -4,7 +4,12 @@ import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { SectionHeader } from "@/components/SacredMotifs";
 import { FadeInSection, StaggerCard } from "@/components/MotionPrimitives";
 import { ScrollTimelineContainer } from "@/components/ScrollTransitions";
-import { TRUST_INFO, TRUST_MEMBERS, TRUST_JOURNEY } from "@/data/trust";
+import {
+  TRUST_INFO,
+  TRUST_MEMBERS,
+  TRUST_JOURNEY,
+  SPIRITUAL_MILESTONE_STATS,
+} from "@/data/trust";
 
 export const metadata: Metadata = {
   title: "మా గురించి",
@@ -60,6 +65,24 @@ export default function AboutPage() {
                 </p>
               ))}
             </FadeInSection>
+          </div>
+
+          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {SPIRITUAL_MILESTONE_STATS.map((stat, idx) => (
+              <StaggerCard
+                key={stat.id}
+                index={idx}
+                className="temple-card rounded-2xl p-5 text-center"
+              >
+                <p className="font-serif text-2xl sm:text-3xl font-bold text-maroon">
+                  {stat.valueTe}
+                </p>
+                <p className="mt-1 font-serif text-base font-bold text-saffron-deep">
+                  {stat.labelTe}
+                </p>
+                <p className="mt-1 text-xs text-brown-muted">{stat.detailTe}</p>
+              </StaggerCard>
+            ))}
           </div>
         </div>
       </section>

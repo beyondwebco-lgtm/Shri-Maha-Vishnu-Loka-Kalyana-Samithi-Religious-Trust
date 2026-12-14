@@ -37,7 +37,11 @@ import {
 } from "@/components/PushkaramServicesSection";
 import { DonorRegistrationForm } from "@/components/DonorRegistrationForm";
 import { PUSHKARAM_2028_DATA } from "@/data/pushkaram2028";
-import { TRUST_INFO, TRUST_JOURNEY } from "@/data/trust";
+import {
+  TRUST_INFO,
+  TRUST_JOURNEY,
+  SPIRITUAL_MILESTONE_STATS,
+} from "@/data/trust";
 import { FOUNDER_DATA } from "@/data/founder";
 import { SPIRITUAL_ACTIVITIES } from "@/data/spiritualActivities";
 import { SOCIAL_SERVICES } from "@/data/socialServices";
@@ -142,6 +146,27 @@ export default function HomePage() {
               </div>
             </FadeInSection>
           </div>
+
+          {/* Spiritual Seva Milestone Counters (1163 Srinivasa Kalyanams & 70+ Udayastamana Sevas) */}
+          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {SPIRITUAL_MILESTONE_STATS.map((stat, idx) => (
+              <StaggerCard
+                key={stat.id}
+                index={idx}
+                className="temple-card rounded-2xl p-5 sm:p-6 text-center"
+              >
+                <p className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-maroon">
+                  {stat.valueTe}
+                </p>
+                <p className="mt-1.5 font-serif text-base sm:text-lg font-bold text-saffron-deep">
+                  {stat.labelTe}
+                </p>
+                <p className="mt-1 text-xs sm:text-sm text-brown-muted leading-snug">
+                  {stat.detailTe}
+                </p>
+              </StaggerCard>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -244,6 +269,27 @@ export default function HomePage() {
                 </div>
               </div>
             </FadeInSection>
+          </div>
+
+          {/* Spiritual Seva Milestone Counters (1163 Srinivasa Kalyanams & 70+ Udayastamana Sevas) */}
+          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {SPIRITUAL_MILESTONE_STATS.map((stat, idx) => (
+              <StaggerCard
+                key={stat.id}
+                index={idx}
+                className="temple-card rounded-2xl p-5 sm:p-6 text-center"
+              >
+                <p className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-maroon">
+                  {stat.valueTe}
+                </p>
+                <p className="mt-1.5 font-serif text-base sm:text-lg font-bold text-saffron-deep">
+                  {stat.labelTe}
+                </p>
+                <p className="mt-1 text-xs sm:text-sm text-brown-muted leading-snug">
+                  {stat.detailTe}
+                </p>
+              </StaggerCard>
+            ))}
           </div>
         </div>
       </section>
