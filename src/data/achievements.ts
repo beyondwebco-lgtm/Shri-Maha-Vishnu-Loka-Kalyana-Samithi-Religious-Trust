@@ -54,8 +54,8 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     categoryTe: "సన్మానం",
     descriptionTe:
       "శ్రీ మహాలక్ష్మి మరియు శ్రీ మహా విష్ణు యాగ సంకల్పక, యాగ బ్రహ్మగా నిర్వహించిన ధార్మిక సేవలకు గాను గజారోహణ మరియు సువర్ణ ఘంటా కంకణ సన్మానం అందుకున్నారు.",
-    image: "/images/gallery/srivari-seva-4.webp",
-    altTe: "ధార్మిక కార్యక్రమంలో శ్రీ మారేపల్లి శ్రీనివాసాచార్యులు గారు",
+    image: "/images/gallery/gajarohana-sanmanam.webp",
+    altTe: "మాకు జరిగిన గజారోహణ సన్మాన మహోత్సవ దృశ్యం",
     verification: LEADERS_PAGE_SOURCE,
   },
   {

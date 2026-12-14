@@ -401,6 +401,17 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     verification: USER_GALLERY_SOURCE,
   },
   {
+    id: "gal-gajarohana-sanmanam",
+    titleTe: "గజారోహణ సన్మాన మహోత్సవం",
+    descriptionTe: "మాకు జరిగిన గజారోహణ సన్మానం",
+    category: "special",
+    categoryLabelTe: "ప్రత్యేక కార్యక్రమాలు",
+    image: "/images/gallery/gajarohana-sanmanam.webp",
+    altTe: "మాకు జరిగిన గజారోహణ సన్మాన మహోత్సవ ఊరేగింపు దృశ్యం",
+    aspect: "landscape",
+    verification: USER_GALLERY_SOURCE,
+  },
+  {
     id: "gal-srivari-kalyanam",
     titleTe: "శ్రీనివాస కల్యాణ మూర్తుల తిరువీధి ఊరేగింపు",
     category: "festivals",
