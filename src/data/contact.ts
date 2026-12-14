@@ -6,16 +6,15 @@ export const CONTACT_INFO = {
   addressLinesTe: [
     "డోర్ నెం: 5-56/3, సాయి గౌతమ్ స్కూల్ ప్రక్కన,",
     "కె.యస్. టాకీస్ రోడ్డు, బాపులపాడు గ్రామం,",
-    "హనుమాన్ జంక్షన్, బాపులపాడు మండలం,",
-    "గన్నవరం నియోజకవర్గం, కృష్ణా జిల్లా,",
-    "ఆంధ్రప్రదేశ్ — 521105",
+    "బాపులపాడు మండలం, కృష్ణా జిల్లా,",
+    "ఆంధ్రప్రదేశ్, భారతదేశం — పిన్: 521105",
   ],
   fullAddressTe:
-    "డోర్ నెం: 5-56/3, సాయి గౌతమ్ స్కూల్ ప్రక్కన, కె.యస్. టాకీస్ రోడ్డు, బాపులపాడు గ్రామం, హనుమాన్ జంక్షన్, బాపులపాడు మండలం, గన్నవరం నియోజకవర్గం, కృష్ణా జిల్లా, ఆంధ్రప్రదేశ్ - 521105",
+    "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి, డోర్ నెం: 5-56/3, సాయి గౌతమ్ స్కూల్ ప్రక్కన, కె.యస్. టాకీస్ రోడ్డు, బాపులపాడు గ్రామం, బాపులపాడు మండలం, కృష్ణా జిల్లా, ఆంధ్రప్రదేశ్, భారతదేశం — పిన్: 521105",
   primaryPhoneDisplay: "+91 83091 16041",
   primaryPhoneDigits: "918309116041",
-  secondaryPhoneDisplay: "+91 77996 15143",
-  secondaryPhoneDigits: "917799615143",
+  secondaryPhoneDisplay: "+91 77996 15413",
+  secondaryPhoneDigits: "917799615413",
   whatsappDigits: "918309116041",
   email: "srinivasacharyulumarepalli@gmail.com",
   facebookUrl: "https://www.facebook.com/srinivas.marepalli.31",
@@ -25,7 +24,7 @@ export const CONTACT_INFO = {
   leadersPageUrl:
     "https://theleaderspage.com/shri-maha-vishnu-loka-kalyana-samithi-religious-trust/",
   googleMapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Hanuman+Junction+Bapulapadu+Krishna+District+Andhra+Pradesh+521105",
+    "https://www.google.com/maps/search/?api=1&query=Sai+Gowtham+School+KS+Talkies+Road+Bapulapadu+Krishna+District+Andhra+Pradesh+521105",
   contactReasonsTe: [
     "ఆధ్యాత్మిక కార్యక్రమాల వివరాలు",
     "శ్రవణా నక్షత్ర అన్నదాన సేవలో భాగస్వామ్యం",

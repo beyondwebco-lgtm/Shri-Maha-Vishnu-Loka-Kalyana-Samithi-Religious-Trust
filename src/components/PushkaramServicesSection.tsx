@@ -131,7 +131,7 @@ export function YourSupportSection() {
             శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి ట్రస్ట్
           </p>
           <p className="text-base font-bold text-ivory mt-0.5">
-            ఫోన్ నంబర్: 8309116041
+            ఫోన్ నంబర్లు: 8309116041, 7799615413
           </p>
 
           <div className="mt-6 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">

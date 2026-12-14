@@ -89,13 +89,17 @@ export default function RootLayout({
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Door No 5-56/3, Beside Sai Gowtham School, KS Talkies Road, Bapulapadu",
-      addressLocality: "Hanuman Junction",
+      streetAddress:
+        "Door No: 5-56/3, Beside Sai Gowtham School, KS Talkies Road, Bapulapadu Village, Bapulapadu Mandal",
+      addressLocality: "Bapulapadu, Krishna District",
       addressRegion: "Andhra Pradesh",
       postalCode: "521105",
       addressCountry: "IN",
     },
-    telephone: CONTACT_INFO.primaryPhoneDisplay,
+    telephone: [
+      CONTACT_INFO.primaryPhoneDisplay,
+      CONTACT_INFO.secondaryPhoneDisplay,
+    ],
     email: CONTACT_INFO.email,
     sameAs: [CONTACT_INFO.facebookUrl, CONTACT_INFO.leadersPageUrl],
   };
