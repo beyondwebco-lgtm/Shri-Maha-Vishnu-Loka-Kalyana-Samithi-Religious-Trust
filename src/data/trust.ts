@@ -39,6 +39,10 @@ export const TRUST_INFO = {
   panNumber: "AAMTS9906K",
   section80GRegNo: "AAMTS9906KF2022101",
   section80GEffectiveDateTe: "24-05-2022",
+  hasFcraApproval: true,
+  fcraLabelTe: "FCRA అనుమతి (ఫారెన్ కరెన్సీ రెగ్యులేషన్ యాక్ట్)",
+  fcraNoteTe:
+    "మన ట్రస్ట్‌కు FCRA (ఫారెన్ కరెన్సీ రెగ్యులేషన్ యాక్ట్) అనుమతి కూడా కలదు. విదేశాలలో ఉన్న భక్తులు మరియు ప్రవాస భారతీయులు సమితి ధార్మిక, అన్నదాన సేవలకు విదేశీ విరాళాలు అందించవచ్చు.",
   emblemImage: "/images/trust/trust-emblem.webp",
   officialNoticeImage: "/images/news/press-7.webp",
   heroSlides: [

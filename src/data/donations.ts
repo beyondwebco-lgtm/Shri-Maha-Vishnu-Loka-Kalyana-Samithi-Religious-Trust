@@ -4,6 +4,10 @@ export interface DonationDetails {
   hasVerifiedTaxDetails: boolean;
   hasBankTransferDetails: boolean;
   hasOfficialQrCode: boolean;
+  hasFcraApproval: boolean;
+  fcraRegistrationNumber: string | null;
+  fcraTitleTe: string;
+  fcraDescriptionTe: string;
   trustNameTe: string;
   registrationNumber: string;
   registrationDateTe: string;
@@ -29,6 +33,11 @@ export const DONATION_INFO: DonationDetails = {
   hasVerifiedTaxDetails: true,
   hasBankTransferDetails: false,
   hasOfficialQrCode: false,
+  hasFcraApproval: TRUST_INFO.hasFcraApproval,
+  fcraRegistrationNumber: null,
+  fcraTitleTe: "FCRA అనుమతి (విదేశీ విరాళాలు)",
+  fcraDescriptionTe:
+    "మన ట్రస్ట్‌కు FCRA (ఫారెన్ కరెన్సీ రెగ్యులేషన్ యాక్ట్) ప్రకారం విదేశీ విరాళాలు స్వీకరించడానికి అనుమతి కలదు. విదేశీ భక్తులు మరియు ప్రవాస భారతీయులు (NRIs) అధికారిక FCRA బ్యాంకు వివరాల కోసం ట్రస్ట్ కార్యాలయాన్ని సంప్రదించగలరు.",
   trustNameTe: TRUST_INFO.nameTe,
   registrationNumber: TRUST_INFO.registrationNumber,
   registrationDateTe: TRUST_INFO.establishedDateTe,

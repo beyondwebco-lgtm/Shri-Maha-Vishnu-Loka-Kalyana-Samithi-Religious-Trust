@@ -14,6 +14,7 @@ export function DonorRegistrationForm() {
   const [annadanamName, setAnnadanamName] = useState("");
   const [customAmount, setCustomAmount] = useState<string | null>(null);
   const [transactionId, setTransactionId] = useState("");
+  const [isForeignDonor, setIsForeignDonor] = useState(false);
   const [message, setMessage] = useState("");
   const [errorTe, setErrorTe] = useState<string | null>(null);
   const [prepared, setPrepared] = useState(false);
@@ -60,6 +61,11 @@ export function DonorRegistrationForm() {
       `గోత్రం: ${gotram.trim() || "పేర్కొనలేదు"}`,
       `అన్నదానం చేయదలచిన వారి పేరు: ${annadanamName.trim()}`,
       `విరాళం మొత్తం: ₹${amount.trim()}`,
+      `విరాళం విధానం: ${
+        isForeignDonor
+          ? "విదేశీ విరాళం (FCRA - ఫారెన్ కరెన్సీ రెగ్యులేషన్ యాక్ట్)"
+          : "భారతీయ విరాళం"
+      }`,
       `లావాదేవీ సంఖ్య: ${transactionId.trim() || "పేర్కొనలేదు"}`,
     ];
 
@@ -243,6 +249,22 @@ export function DonorRegistrationForm() {
           />
         </div>
       </div>
+
+      <label className="flex items-start gap-3 rounded-xl bg-sandalwood-light/90 p-3.5 border border-gold/40 cursor-pointer">
+        <input
+          type="checkbox"
+          checked={isForeignDonor}
+          onChange={(e) => setIsForeignDonor(e.target.checked)}
+          className="mt-1 h-4 w-4 accent-maroon rounded"
+        />
+        <span className="text-xs sm:text-sm text-brown leading-relaxed">
+          <strong className="text-maroon">
+            విదేశీ విరాళం (FCRA — ఫారెన్ కరెన్సీ రెగ్యులేషన్ యాక్ట్):
+          </strong>{" "}
+          నేను విదేశాల నుండి (NRI / విదేశీ ఖాతా ద్వారా) విరాళం
+          అందించాలనుకుంటున్నాను.
+        </span>
+      </label>
 
       <div>
         <label

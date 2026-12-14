@@ -32,8 +32,7 @@ export function SiteFooter() {
                   {TRUST_INFO.nameTe}
                 </h2>
                 <p className="text-xs text-sandalwood/90 mt-0.5">
-                  రిజిస్ట్రేషన్ నెం: {TRUST_INFO.registrationNumber} • స్థాపన:{" "}
-                  {TRUST_INFO.establishedYear}
+                  రిజిస్ట్రేషన్ నెం: {TRUST_INFO.registrationNumber} • 80G &amp; FCRA అధీకృత ట్రస్ట్
                 </p>
               </div>
             </div>

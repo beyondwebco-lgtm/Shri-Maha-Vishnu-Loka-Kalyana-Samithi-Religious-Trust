@@ -1,10 +1,15 @@
 import React from "react";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, Globe, Phone, MessageCircle } from "lucide-react";
 import { DONATION_INFO } from "@/data/donations";
+import { CONTACT_INFO } from "@/data/contact";
 import { QRDonationCard } from "./QRDonationCard";
 
 export function DonationSection() {
   if (!DONATION_INFO.hasVerifiedTaxDetails) return null;
+
+  const fcraWhatsappUrl = `https://wa.me/${CONTACT_INFO.whatsappDigits}?text=${encodeURIComponent(
+    "నమస్కారం స్వామి 🙏 విదేశీ విరాళం (FCRA) అందించడానికి ట్రస్ట్ యొక్క అధికారిక FCRA బ్యాంకు వివరాలను తెలియజేయగలరు."
+  )}`;
 
   return (
     <div className="space-y-8">
@@ -69,6 +74,36 @@ export function DonationSection() {
                   {DONATION_INFO.section80GEffectiveDateTe})
                 </dd>
               </div>
+
+              {DONATION_INFO.hasFcraApproval && (
+                <div className="sm:col-span-2 rounded-xl bg-gradient-to-r from-sandalwood to-sandalwood-light p-4 border border-gold/55 space-y-2">
+                  <div className="flex items-center gap-2 text-maroon font-bold text-sm">
+                    <Globe className="h-4 w-4 text-saffron-deep shrink-0" />
+                    <span>{DONATION_INFO.fcraTitleTe} — ఆమోదితం</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-brown leading-relaxed">
+                    {DONATION_INFO.fcraDescriptionTe}
+                  </p>
+                  <div className="flex flex-wrap gap-2.5 pt-1">
+                    <a
+                      href={`tel:+${CONTACT_INFO.primaryPhoneDigits}`}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-maroon px-3.5 py-1.5 text-xs font-bold text-ivory hover:bg-maroon-deep transition-colors"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-gold-soft" />
+                      <span>FCRA వివరాలు: 8309116041</span>
+                    </a>
+                    <a
+                      href={fcraWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#15803D] transition-colors"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      <span>వాట్సాప్‌లో FCRA వివరాలు</span>
+                    </a>
+                  </div>
+                </div>
+              )}
             </dl>
           </div>
 

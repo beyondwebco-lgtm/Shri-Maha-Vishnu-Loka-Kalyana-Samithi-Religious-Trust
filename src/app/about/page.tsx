@@ -33,12 +33,15 @@ export default function AboutPage() {
                   alt="శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి ధార్మిక సేవా కార్యక్రమం"
                   className="w-full h-auto rounded-xl object-cover"
                 />
-                <div className="mt-3 grid grid-cols-2 gap-2 text-center text-xs font-semibold text-maroon">
+                <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs font-semibold text-maroon">
                   <div className="rounded-lg bg-sandalwood p-2">
                     స్థాపన: {TRUST_INFO.establishedDateTe}
                   </div>
                   <div className="rounded-lg bg-sandalwood p-2">
                     రి.నెం: {TRUST_INFO.registrationNumber}
+                  </div>
+                  <div className="rounded-lg bg-sandalwood p-2">
+                    80G &amp; FCRA అనుమతి
                   </div>
                 </div>
               </div>

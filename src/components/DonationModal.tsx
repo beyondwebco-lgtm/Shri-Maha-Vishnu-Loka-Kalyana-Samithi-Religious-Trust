@@ -2,10 +2,11 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
-import { X, Utensils, FileText } from "lucide-react";
+import { X, Utensils, FileText, Globe } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useDonationModal } from "./DonationModalContext";
 import { ANNADANAM_80_DATA } from "@/data/pushkaram2028";
+import { DONATION_INFO } from "@/data/donations";
 import { QRDonationCard } from "./QRDonationCard";
 
 export function DonationModal() {
@@ -109,6 +110,20 @@ export function DonationModal() {
 
               {/* QR & UPI Card */}
               <QRDonationCard amount={selectedAmount} compact />
+
+              {DONATION_INFO.hasFcraApproval && (
+                <div className="rounded-2xl bg-sandalwood/70 border border-gold/50 p-4 flex items-start gap-3">
+                  <Globe className="h-5 w-5 text-maroon shrink-0 mt-0.5" />
+                  <div className="text-xs sm:text-sm text-brown leading-relaxed">
+                    <p className="font-bold text-maroon">
+                      {DONATION_INFO.fcraTitleTe}
+                    </p>
+                    <p className="mt-0.5 text-brown-muted">
+                      {DONATION_INFO.fcraDescriptionTe}
+                    </p>
+                  </div>
+                </div>
+              )}
 
               {/* Link to Donor Form */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-sandalwood-light p-4 border border-gold/35">
