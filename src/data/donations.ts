@@ -1,5 +1,18 @@
 import { LEADERS_PAGE_SOURCE, SourceMetadata, TRUST_INFO } from "./trust";
 
+export interface BankAccountDetails {
+  id: string;
+  labelTe: string;
+  bankName: string;
+  accountHolderName: string;
+  accountNumber: string;
+  ifscCode: string;
+  micrCode: string | null;
+  contactNumber: string;
+  authorizationNoteTe: string;
+  isVerified: boolean;
+}
+
 export interface DonationDetails {
   hasVerifiedTaxDetails: boolean;
   hasBankTransferDetails: boolean;
@@ -24,8 +37,10 @@ export interface DonationDetails {
   accountHolderName: string;
   accountNumber: string;
   ifscCode: string;
+  micrCode: string | null;
   contactNumber: string;
   bankAuthorizationNoteTe: string;
+  bankAccounts: BankAccountDetails[];
   upiId: string | null;
   verification: SourceMetadata;
 }
@@ -57,9 +72,25 @@ export const DONATION_INFO: DonationDetails = {
   accountHolderName: "మారేపల్లి శ్రీనివాసాచార్యులు",
   accountNumber: "922010022036630",
   ifscCode: "UTIB0004570",
+  micrCode: null,
   contactNumber: "8309116041",
   bankAuthorizationNoteTe:
     "ఈ ఖాతా ట్రస్ట్ వ్యవస్థాపకులు మరియు చైర్మన్ శ్రీ మారేపల్లి శ్రీనివాసాచార్యులు గారి పేరుతో ఉన్నప్పటికీ, శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి ధార్మిక ట్రస్ట్ తరఫున విరాళాలు స్వీకరించడానికి అధికారికంగా ధృవీకరించబడింది. సందేహాలకు 8309116041 కు సంప్రదించవచ్చు.",
+  bankAccounts: [
+    {
+      id: "axis-primary-verified",
+      labelTe: "అధికారిక బ్యాంకు ఖాతా",
+      bankName: "యాక్సిస్ బ్యాంక్",
+      accountHolderName: "మారేపల్లి శ్రీనివాసాచార్యులు",
+      accountNumber: "922010022036630",
+      ifscCode: "UTIB0004570",
+      micrCode: null,
+      contactNumber: "8309116041",
+      authorizationNoteTe:
+        "ఈ ఖాతా ట్రస్ట్ వ్యవస్థాపకులు మరియు చైర్మన్ శ్రీ మారేపల్లి శ్రీనివాసాచార్యులు గారి పేరుతో ఉన్నప్పటికీ, శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి ధార్మిక ట్రస్ట్ తరఫున విరాళాలు స్వీకరించడానికి అధికారికంగా ధృవీకరించబడింది. సందేహాలకు 8309116041 కు సంప్రదించవచ్చు.",
+      isVerified: true,
+    },
+  ],
   upiId: null,
   verification: {
     ...LEADERS_PAGE_SOURCE,

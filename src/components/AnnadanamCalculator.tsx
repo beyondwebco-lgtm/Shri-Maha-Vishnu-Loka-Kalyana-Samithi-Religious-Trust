@@ -149,7 +149,11 @@ export function AnnadanamCalculator({
           {ANNADANAM_80_DATA.costBasisNoteTe}
         </p>
 
-        <p className="font-serif text-base sm:text-lg font-bold text-maroon pt-1">
+        <p className="text-sm sm:text-base font-bold text-brown pt-1">
+          {ANNADANAM_80_DATA.devoteeFreedomMessageTe}
+        </p>
+
+        <p className="font-serif text-base sm:text-lg font-bold text-maroon">
           “{ANNADANAM_80_DATA.specialMessageTe}”
         </p>
 
