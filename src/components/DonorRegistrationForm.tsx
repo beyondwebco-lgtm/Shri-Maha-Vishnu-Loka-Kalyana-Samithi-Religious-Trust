@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Send, AlertCircle, CheckCircle2, Info } from "lucide-react";
+import { Send, AlertCircle, CheckCircle2, Info, MessageCircle } from "lucide-react";
 import { CONTACT_INFO } from "@/data/contact";
 import { useDonationModal } from "./DonationModalContext";
 
@@ -152,9 +152,12 @@ export function DonorRegistrationForm() {
           <input
             id="donor-phone"
             type="tel"
+            inputMode="numeric"
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="ఉదా: 98480 00000"
+            onChange={(e) =>
+              setPhone(e.target.value.replace(/(?!^\+)[^0-9]/g, ""))
+            }
+            placeholder="ఉదా: +919848000000"
             required
             className="w-full rounded-xl border border-gold/50 bg-white px-4 py-3 text-sm sm:text-base text-brown focus:border-maroon focus:outline-none focus:ring-2 focus:ring-gold/40"
           />
@@ -291,13 +294,39 @@ export function DonorRegistrationForm() {
         </span>
       </div>
 
-      <button
-        type="submit"
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-maroon px-8 py-3.5 text-base font-bold text-ivory shadow-md border border-gold/60 hover:bg-maroon-deep transition-colors"
-      >
-        <Send className="h-4 w-4 text-gold-soft" />
-        <span>విరాళం వివరాలను పంపండి</span>
-      </button>
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="submit"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-maroon px-8 py-3.5 text-base font-bold text-ivory shadow-md border border-gold/60 hover:bg-maroon-deep transition-colors"
+        >
+          <Send className="h-4 w-4 text-gold-soft" />
+          <span>విరాళం వివరాలను పంపండి</span>
+        </button>
+
+        <a
+          href={`https://wa.me/${CONTACT_INFO.whatsappDigits}?text=${encodeURIComponent(
+            [
+              "నమస్కారం స్వామి 🙏",
+              "నేను విరాళం చెల్లించాను. నా వివరాలు:",
+              fullName.trim() ? `పేరు: ${fullName.trim()}` : null,
+              phone.trim() ? `మొబైల్ నంబర్: ${phone.trim()}` : null,
+              `విరాళం మొత్తం: ₹${amount.trim()}`,
+              transactionId.trim()
+                ? `లావాదేవీ సంఖ్య: ${transactionId.trim()}`
+                : null,
+              "చెల్లింపు స్క్రీన్‌షాట్‌ను జతచేస్తున్నాను.",
+            ]
+              .filter(Boolean)
+              .join("\n")
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#16A34A] px-7 py-3.5 text-base font-bold text-white shadow-md hover:bg-[#15803D] transition-colors"
+        >
+          <MessageCircle className="h-4 w-4" />
+          <span>చెల్లింపు తర్వాత వాట్సాప్‌లో పంపండి</span>
+        </a>
+      </div>
     </form>
   );
 }

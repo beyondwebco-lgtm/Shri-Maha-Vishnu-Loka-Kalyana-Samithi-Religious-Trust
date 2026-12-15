@@ -16,6 +16,73 @@ import { AnimatePresence, motion } from "motion/react";
 import { DONATION_INFO } from "@/data/donations";
 import { CONTACT_INFO } from "@/data/contact";
 
+function UpiAppLogo({ app }: { app: string }) {
+  switch (app) {
+    case "BHIM | UPI":
+      return (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#00796B" d="M12 2L4 20h4.5l3.5-8 3.5 8H20L12 2z" />
+          <path fill="#F57C00" d="M12 7l-2.5 5.5h5L12 7z" />
+        </svg>
+      );
+    case "PhonePe":
+      return (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#5F259F" />
+          <path
+            fill="#FFFFFF"
+            d="M9.5 7h4.2c1.8 0 3 1 3 2.7 0 1.7-1.2 2.8-3 2.8H11.5v4.5H9.5V7zm2 1.7v2.1h2c.7 0 1.2-.4 1.2-1.1 0-.6-.5-1-1.2-1h-2z"
+          />
+        </svg>
+      );
+    case "Google Pay":
+      return (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="#4285F4"
+            d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"
+          />
+          <path
+            fill="#34A853"
+            d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.8 8.1 22 12 22z"
+          />
+          <path
+            fill="#FBBC05"
+            d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1C2.4 8.8 2 10.3 2 12s.4 3.2 1.1 4.6L6.4 14z"
+          />
+          <path
+            fill="#EA4335"
+            d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2 8.1 2 4.7 4.2 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"
+          />
+        </svg>
+      );
+    case "Paytm":
+      return (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="4" fill="#00BAF2" />
+          <path
+            fill="#002E6E"
+            d="M7 9h3.2c1.3 0 2.1.8 2.1 2s-.8 2-2.1 2H8.8v2H7V9zm1.8 1.4v1.3h1.2c.4 0 .7-.3.7-.6 0-.4-.3-.7-.7-.7H8.8zm5.2-.4h1.6v5H14v-5z"
+          />
+        </svg>
+      );
+    case "BharatQR":
+      return (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="1.5" fill="#1A237E" />
+          <rect x="5" y="5" width="4" height="4" fill="#FFFFFF" />
+          <rect x="13" y="3" width="8" height="8" rx="1.5" fill="#E65100" />
+          <rect x="15" y="5" width="4" height="4" fill="#FFFFFF" />
+          <rect x="3" y="13" width="8" height="8" rx="1.5" fill="#2E7D32" />
+          <rect x="5" y="15" width="4" height="4" fill="#FFFFFF" />
+          <path fill="#1A237E" d="M13 13h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
 export function QRDonationCard({
   amount = 80,
   compact = false,
@@ -218,17 +285,18 @@ export function QRDonationCard({
       )}
 
       {/* Supported UPI Apps */}
-      <div className="pt-2 border-t border-gold/25 text-center">
-        <p className="text-[11px] font-semibold text-brown-muted mb-2">
+      <div className="pt-3 border-t border-gold/25 text-center">
+        <p className="text-[11px] font-semibold text-brown-muted mb-2.5">
           ఆమోదించబడే యూపీఐ చెల్లింపు యాప్‌లు:
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           {DONATION_INFO.supportedUpiAppsTe.map((app) => (
             <span
               key={app}
-              className="rounded-full bg-sandalwood px-3 py-1 text-xs font-bold text-maroon border border-gold/30"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-maroon border border-gold/40 shadow-xs"
             >
-              {app}
+              <UpiAppLogo app={app} />
+              <span>{app}</span>
             </span>
           ))}
         </div>

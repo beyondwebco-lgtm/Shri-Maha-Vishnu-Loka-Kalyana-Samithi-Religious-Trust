@@ -66,7 +66,7 @@ export const DONATION_INFO: DonationDetails = {
   noticeImage: "/images/news/press-7.webp",
   noticeAltTe:
     "శ్రీ మహావిష్ణు లోకకళ్యాణ సమితి రిజిస్ట్రేషన్ నెంబర్, పాన్ మరియు 80G పన్ను మినహాయింపు అధికారిక ప్రకటన",
-  officialQrPath: "/images/donation-qr.png",
+  officialQrPath: "/images/donation-qr.jpg",
   qrMerchantNameTe: "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి (SRI MAHAVISHNU LOKAKALYAN)",
   qrPendingNoticeTe: "విరాళాల వివరాల కోసం సంప్రదించండి: 8309116041",
   supportedUpiAppsTe: ["BHIM | UPI", "PhonePe", "Google Pay", "Paytm", "BharatQR"],
