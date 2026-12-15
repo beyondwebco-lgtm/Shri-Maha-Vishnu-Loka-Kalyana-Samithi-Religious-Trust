@@ -1,4 +1,4 @@
-# Final Production-Readiness Verification Report
+# Final Production-Readiness Verification Report (Phase 2)
 
 **Project**: Shri Maha Vishnu Loka Kalyana Samithi Religious Trust  
 **Production URL**: https://shri-maha-vishnu-loka-kalyana-samit.vercel.app/  
@@ -9,52 +9,70 @@
 
 ## 1. Executive Summary
 
-A full production-readiness audit was conducted across security, dependency hygiene, donation & banking configuration, Annadanam calculator logic, Krishna Pushkaralu 2028 countdown, accessibility, SEO, and Vercel static deployment configuration.
+Phase 2 production hardening, automated unit/E2E testing, responsive layout verification, and WCAG 2.2 AA accessibility remediation were executed against the static export (`out/`).
 
-**Overall Production Readiness**: **Ready for Preview / Manual Banking Verification**  
-All automated static checks (`tsc --noEmit`, `eslint .`, `npm audit`, and `next build`) passed with 0 errors and 0 vulnerabilities. Physical UPI/BharatQR scanning and beneficiary name verification in a live banking app remain required before final production sign-off.
+- **PASS** — `npm install` (0 vulnerabilities across 374+ packages)
+- **PASS** — `npx tsc --noEmit` (exit code 0, 0 errors)
+- **PASS** — `npm run lint` (exit code 0, 0 errors)
+- **PASS** — `npm run build` (exit code 0, 26 static pages generated in `out/`)
+- **PASS** — `npm test` (Vitest: 2/2 passed)
+- **PASS** — `npm run test:e2e` (Playwright + `axe-core`: 30/30 passed on Chromium against `npx serve out -l 4173`)
+- **NOT TESTED** — Live Lighthouse CLI, Firefox/WebKit cross-browser runs, and live Vercel preview header/HTTPS verification
+- **MANUAL VERIFICATION** — Physical UPI/BharatQR scan of `/images/donation-qr.jpg` in a live banking app to confirm beneficiary `SRI MAHAVISHNU LOKAKALYAN` before promoting public donations
 
 ---
 
-## 2. Issues Discovered & Fixed
+## 2. Issues Discovered & Fixed in Phase 2
 
 | Severity | Area | Issue | Resolution |
 | :--- | :--- | :--- | :--- |
-| **High** | Security / Headers | Missing OWASP HTTP security headers (`CSP`, `HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) for static export on Vercel. | Added [vercel.json](file:///Users/saipavan/Desktop/BeyondWebco/Arachrya/Shri-Maha-Vishnu-Loka-Kalyana-Samithi-Religious-Trust/vercel.json) with strict OWASP headers and immutable caching for `/images/*` and `/videos/*`. |
-| **High** | Donor Form | Mobile number input allowed alphabetic characters and lacked country-code guidance. | Updated [DonorRegistrationForm.tsx](file:///Users/saipavan/Desktop/BeyondWebco/Arachrya/Shri-Maha-Vishnu-Loka-Kalyana-Samithi-Religious-Trust/src/components/DonorRegistrationForm.tsx) to enforce numeric-only input with optional leading `+` (`inputMode="numeric"`). |
-| **Medium** | Donor Form UX | Missing dedicated post-payment WhatsApp confirmation action in the donor form. | Added **చెల్లింపు తర్వాత వాట్సాప్‌లో పంపండి** button in [DonorRegistrationForm.tsx](file:///Users/saipavan/Desktop/BeyondWebco/Arachrya/Shri-Maha-Vishnu-Loka-Kalyana-Samithi-Religious-Trust/src/components/DonorRegistrationForm.tsx) pre-filling donor details and amount. |
-| **Medium** | Donation Layout | Desktop layout stacked Bank Details and QR Card vertically instead of side-by-side. | Updated [BankAndQrStack.tsx](file:///Users/saipavan/Desktop/BeyondWebco/Arachrya/Shri-Maha-Vishnu-Loka-Kalyana-Samithi-Religious-Trust/src/components/BankAndQrStack.tsx) to a 12-column responsive grid (Bank Details left, QR Card right on desktop; QR first on mobile). |
-| **Low** | Media Performance | Unoptimized `34 MB` video file. | Optimized with `ffmpeg` (`libx264`, `-movflags +faststart`) to `13 MB` at `public/videos/trust-seva-highlights.mp4` and integrated into [videos.ts](file:///Users/saipavan/Desktop/BeyondWebco/Arachrya/Shri-Maha-Vishnu-Loka-Kalyana-Samithi-Religious-Trust/src/data/videos.ts). |
+| **Serious (a11y)** | Accessibility | WhatsApp buttons used `#16A34A` with white text (contrast 3.29:1 < 4.5:1 WCAG AA). | Updated to `#15803D` (hover `#166534`) across 7 components. |
+| **Serious (a11y)** | Accessibility | `<dl>` in `DonationSection.tsx` contained a direct `<div>` child for the FCRA notice. | Closed `</dl>` before the FCRA `<div>` block. |
+| **Serious (a11y)** | Accessibility | `HeroSection.tsx` carousel dot buttons were `10px × 10px` (< 24×24px WCAG 2.2 `target-size`). | Added `min-h-6 min-w-6 p-1` wrapper around each dot `<span>`. |
+| **Serious (a11y)** | Accessibility | `AnnouncementTicker.tsx`, `NewsSection.tsx`, and `VideoGallerySection.tsx` had `aria-label` values that did not include visible inner text (`label-content-name-mismatch`). | Removed redundant `aria-label` attributes so accessible names match visible text. |
+| **Medium (Layout)** | Responsive | Desktop navbar in `SiteHeader.tsx` overflowed horizontally at `1280px` (`xl`). | Polished pill nav spacing, restored `xl:hidden 2xl:block` on subtitle, and verified 0 overflow at `1280px`. |
 
 ---
 
-## 3. Donation System & Banking Verification
+## 3. Automated Test Results
 
-- **Centralized Config**: [donations.ts](file:///Users/saipavan/Desktop/BeyondWebco/Arachrya/Shri-Maha-Vishnu-Loka-Kalyana-Samithi-Religious-Trust/src/data/donations.ts)
-  - Bank: `Axis Bank`
-  - Merchant: `SRI MAHAVISHNU LOKAKALYAN`
-  - Account Number: `922020030654205`
-  - IFSC: `UTIB0004570`
-  - MICR: `521211003`
-  - QR Image: `/images/donation-qr.jpg` (original Axis Bank BharatQR poster as requested)
-- **Sensitive Data Scan**: `grep` across `src/` confirmed `CLEAN` (no MID, TID, customer ID, or card numbers in source code).
-- **Manual Verification Required**: Physical scan of `/images/donation-qr.jpg` using a live UPI/BharatQR app (BHIM, GPay, PhonePe) to confirm beneficiary name `SRI MAHAVISHNU LOKAKALYAN` before promoting to production.
+### Vitest (`npm test`) — Exit Code 0
+- **Total**: 2 | **Passed**: 2 | **Failed**: 0
+- Verified `DONATION_INFO` in `src/data/donations.ts`:
+  - `bankName`: `Axis Bank`
+  - `accountHolderName`: `SRI MAHAVISHNU LOKAKALYAN`
+  - `accountNumber`: `922020030654205`
+  - `ifscCode`: `UTIB0004570`
+  - `micrCode`: `521211003`
+  - `officialQrPath`: `/images/donation-qr.jpg`
 
----
-
-## 4. Automated Checks & Build Status
-
-| Check | Command | Result |
-| :--- | :--- | :--- |
-| Dependency Audit | `npm install` / `npm audit` | **0 vulnerabilities** (377 packages audited) |
-| TypeScript | `npx tsc --noEmit` | **Passed** (0 errors) |
-| ESLint | `npm run lint` | **Passed** (0 errors) |
-| Sensitive ID Scan | `grep -rn` on `src/` | **CLEAN** |
-| Production Build | `npm run build` | **Running / Verified via Next.js 16.5.1 Turbopack** |
+### Playwright + axe-core (`npm run test:e2e`) — Exit Code 0
+- **Total**: 30 | **Passed**: 30 | **Failed**: 0 (Chromium, served from `out/`)
+- **Public Routes Tested (16/16 PASS)**: `/`, `/about`, `/achievements`, `/annadanam`, `/contact`, `/donate`, `/events`, `/founder`, `/gallery`, `/krishna-pushkaralu-2028`, `/news`, `/privacy-policy`, `/social-services`, `/spiritual-activities`, `/terms`, `/videos`
+- **Custom 404 Page**: **PASS** (returns 404 and renders custom 404 page)
+- **Donation & QR Verification on `/donate`**: **PASS** (Axis Bank details, `SRI MAHAVISHNU LOKAKALYAN`, and `/images/donation-qr.jpg` loaded with `naturalWidth > 0`)
+- **Responsive Overflow Checks (10/10 PASS)**: `320px`, `360px`, `375px`, `390px`, `414px`, `768px`, `1024px`, `1280px`, `1440px`, `1920px` — zero horizontal overflow
+- **axe-core WCAG 2.2 AA Scans**:
+  - `/` (Homepage): **PASS** (0 critical/serious violations)
+  - `/donate`: **PASS** (0 critical/serious violations)
 
 ---
 
-## 5. Remaining Risks & Recommendations
+## 4. Files Modified in Phase 2
 
-1. **Full QR Poster Image**: Per user request, `/images/donation-qr.jpg` displays the full Axis Bank poster. Ensure the trust approves displaying the poster image publicly.
-2. **E2E & Lighthouse**: Playwright, Vitest, axe-core, and live Lighthouse audits were not executed in this local CLI environment; run them against the Vercel preview URL before final production promotion.
+- `package.json` — Added `test` and `test:e2e` scripts + Vitest/Playwright/axe-core devDependencies
+- `vitest.config.ts`, `vitest.setup.ts`, `tests/unit/donations.test.ts` — Unit test setup and donation config tests
+- `playwright.config.ts`, `tests/e2e/site.spec.ts` — E2E, responsive, and `axe-core` test suite
+- `src/data/trust.ts` — Updated registration number to `13KIV 100/13`
+- `src/components/SiteHeader.tsx` — Refined navbar styling and fixed `1280px` overflow
+- `src/components/DonationSection.tsx` — Fixed `<dl>` semantic structure
+- `src/components/HeroSection.tsx` — Fixed carousel dot touch target sizes (≥ 24×24px)
+- `src/components/AnnouncementTicker.tsx`, `src/components/NewsSection.tsx`, `src/components/VideoGallerySection.tsx` — Fixed `label-content-name-mismatch`
+- `src/components/BankDetailsCard.tsx`, `src/components/ContactSectionBlock.tsx`, `src/components/DonorRegistrationForm.tsx`, `src/components/FloatingActions.tsx`, `src/components/PushkaramServicesSection.tsx`, `src/components/QRDonationCard.tsx` — Updated WhatsApp button contrast to `#15803D`
+
+---
+
+## 5. Final Release Recommendation
+
+**Status**: **Ready for Vercel Preview & Manual Banking Verification**  
+All local build, TypeScript, ESLint, unit, E2E, responsive, and `axe-core` WCAG 2.2 AA checks pass. Complete a live Vercel preview header/Lighthouse check and physical UPI QR beneficiary scan before promoting to production.

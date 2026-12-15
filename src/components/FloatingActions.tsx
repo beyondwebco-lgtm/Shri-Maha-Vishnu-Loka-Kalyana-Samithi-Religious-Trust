@@ -71,7 +71,7 @@ export function FloatingActions() {
           rel="noopener noreferrer"
           aria-label="వాట్సాప్ ద్వారా సంప్రదించండి"
           title="వాట్సాప్ ద్వారా సందేశం పంపండి"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#16A34A] text-white shadow-lg border-2 border-white hover:bg-[#15803D] hover:scale-105 active:scale-95 transition-all"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#15803D] text-white shadow-lg border-2 border-white hover:bg-[#166534] hover:scale-105 active:scale-95 transition-all"
         >
           <MessageCircle className="h-6 w-6" />
         </a>
@@ -95,7 +95,7 @@ export function FloatingActions() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] py-2.5 px-2 text-xs font-bold text-white active:scale-95 transition-transform"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#15803D] py-2.5 px-2 text-xs font-bold text-white active:scale-95 transition-transform"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />
             <span className="truncate">వాట్సాప్</span>

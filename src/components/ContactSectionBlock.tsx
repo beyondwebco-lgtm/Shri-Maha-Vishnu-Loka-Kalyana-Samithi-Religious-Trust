@@ -98,7 +98,7 @@ export function ContactSectionBlock() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#16A34A] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#15803D] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#15803D] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#166534] transition-colors"
             >
               <MessageCircle className="h-4 w-4" />
               <span>వాట్సాప్ సందేశం</span>

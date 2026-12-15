@@ -278,12 +278,16 @@ export function HeroSection() {
                 aria-selected={idx === activeIndex}
                 aria-label={`చిత్రం ${idx + 1}: ${slide.captionTe}`}
                 onClick={() => setActiveIndex(idx)}
-                className={`h-2.5 rounded-full transition-all ${
-                  idx === activeIndex
-                    ? "w-8 bg-saffron"
-                    : "w-2.5 bg-sandalwood/50 hover:bg-gold-soft"
-                }`}
-              />
+                className="min-h-6 min-w-6 flex items-center justify-center p-1 cursor-pointer"
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all ${
+                    idx === activeIndex
+                      ? "w-8 bg-saffron"
+                      : "w-2.5 bg-sandalwood/50 hover:bg-gold-soft"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

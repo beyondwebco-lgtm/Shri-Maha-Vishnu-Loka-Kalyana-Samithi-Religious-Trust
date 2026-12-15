@@ -321,7 +321,7 @@ export function DonorRegistrationForm() {
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#16A34A] px-7 py-3.5 text-base font-bold text-white shadow-md hover:bg-[#15803D] transition-colors"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#15803D] px-7 py-3.5 text-base font-bold text-white shadow-md hover:bg-[#166534] transition-colors"
         >
           <MessageCircle className="h-4 w-4" />
           <span>చెల్లింపు తర్వాత వాట్సాప్‌లో పంపండి</span>

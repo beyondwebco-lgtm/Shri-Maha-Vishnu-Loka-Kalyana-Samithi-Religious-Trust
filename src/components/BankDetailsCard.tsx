@@ -234,7 +234,7 @@ export function BankDetailsCard({ compact = false }: { compact?: boolean }) {
                     href={whatsappContactHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#16A34A] px-5 py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#15803D] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#166534] transition-colors"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>వాట్సాప్ ద్వారా సంప్రదించండి</span>

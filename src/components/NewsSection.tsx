@@ -40,7 +40,6 @@ export function NewsSection({ maxItems }: { maxItems?: number }) {
                   <button
                     type="button"
                     onClick={() => setPreviewArticle(article)}
-                    aria-label={`వార్తా క్లిప్పింగ్ పెద్దదిగా చూడండి: ${article.headlineTe}`}
                     className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-maroon/90 px-3 py-1.5 text-xs font-semibold text-ivory border border-gold/60 shadow hover:bg-maroon-deep transition-colors"
                   >
                     <ZoomIn className="h-3.5 w-3.5 text-gold-soft" />

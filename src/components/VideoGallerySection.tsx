@@ -29,7 +29,6 @@ export function VideoGallerySection({ maxItems }: { maxItems?: number }) {
             <button
               type="button"
               onClick={() => setActiveVideo(video)}
-              aria-label={`వీడియో చూడండి: ${video.titleTe}`}
               className="group relative aspect-video w-full overflow-hidden bg-maroon-deep text-left"
             >
               <img

@@ -45,26 +45,26 @@ export function SiteHeader() {
       }`}
     >
       <div className="temple-border-top w-full" />
-      <div className="mx-auto max-w-[1440px] px-3 sm:px-5 lg:px-6">
-        <div className="flex min-h-[70px] items-center justify-between gap-2 py-2">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="flex h-[72px] items-center justify-between gap-4">
           {/* Brand Logo + Telugu Trust Name */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 min-w-0 group shrink-0"
+            className="flex items-center gap-3 min-w-0 group shrink-0"
             onClick={() => setOpenForPath(null)}
           >
-            <div className="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 overflow-hidden rounded-full border-2 border-gold shadow-sm bg-sandalwood">
+            <div className="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 overflow-hidden rounded-full border-2 border-gold/80 shadow-sm bg-sandalwood">
               <img
                 src={TRUST_INFO.emblemImage}
                 alt={TRUST_INFO.nameTe}
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="min-w-0 max-w-[185px] sm:max-w-none">
-              <span className="block font-serif text-xs sm:text-sm 2xl:text-base font-bold text-maroon leading-snug group-hover:text-maroon-deep transition-colors">
+            <div className="min-w-0 max-w-[190px] sm:max-w-none">
+              <span className="block font-serif text-xs sm:text-sm 2xl:text-[15px] font-bold text-maroon leading-snug group-hover:text-maroon-deep transition-colors">
                 {TRUST_INFO.shortNameTe}
               </span>
-              <span className="hidden sm:block xl:hidden 2xl:block text-[11px] font-medium text-brown-muted leading-tight">
+              <span className="hidden sm:block xl:hidden 2xl:block text-[11px] font-medium text-brown-muted/90 leading-tight mt-0.5">
                 ధార్మిక ట్రస్ట్ • హనుమాన్ జంక్షన్
               </span>
             </div>
@@ -73,7 +73,7 @@ export function SiteHeader() {
           {/* Desktop Navigation (9 Telugu items) */}
           <nav
             aria-label="ప్రధాన నావిగేషన్"
-            className="hidden xl:flex items-center gap-0.5"
+            className="hidden xl:flex items-center gap-0.5 2xl:gap-1 rounded-full bg-sandalwood-light/60 border border-gold/25 px-1.5 2xl:px-2 py-1"
           >
             {HEADER_NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
@@ -81,10 +81,10 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-2 2xl:px-2.5 py-2 rounded-lg text-[12.5px] 2xl:text-[13.5px] font-semibold whitespace-nowrap transition-all duration-200 ${
+                  className={`px-2 2xl:px-3 py-1.5 rounded-full text-[12px] 2xl:text-[13.5px] font-semibold whitespace-nowrap transition-all duration-200 ${
                     active
-                      ? "bg-sandalwood text-maroon shadow-xs"
-                      : "text-brown hover:bg-sandalwood-light hover:text-maroon"
+                      ? "bg-maroon text-ivory shadow-sm"
+                      : "text-brown hover:bg-sandalwood/70 hover:text-maroon"
                   }`}
                 >
                   {item.labelTe}
@@ -94,14 +94,14 @@ export function SiteHeader() {
           </nav>
 
           {/* Highlighted Gold Donation CTA + Mobile Menu Button */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => {
                 setOpenForPath(null);
                 openDonationModal(80);
               }}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-saffron via-gold to-saffron-deep px-4 py-2 text-xs 2xl:text-sm font-bold text-brown shadow-md border border-maroon/25 hover:brightness-105 active:scale-[0.98] transition-all whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-saffron via-gold to-saffron-deep px-4 py-2 text-xs 2xl:text-sm font-bold text-brown shadow-sm border border-maroon/20 hover:shadow-md hover:brightness-105 active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
             >
               <HeartHandshake className="h-4 w-4 text-maroon" />
               <span>విరాళం అందించండి</span>

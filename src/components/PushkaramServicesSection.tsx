@@ -154,7 +154,7 @@ export function YourSupportSection() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#16A34A] px-6 py-3.5 text-base font-bold text-white hover:bg-[#15803D] transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#15803D] px-6 py-3.5 text-base font-bold text-white hover:bg-[#166534] transition-colors"
             >
               <MessageCircle className="h-5 w-5" />
               <span>వాట్సాప్ ద్వారా సంప్రదించండి</span>

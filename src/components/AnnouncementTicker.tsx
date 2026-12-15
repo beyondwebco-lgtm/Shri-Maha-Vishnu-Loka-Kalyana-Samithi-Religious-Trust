@@ -12,7 +12,6 @@ export function AnnouncementTicker() {
     <div className="bg-maroon-deep text-gold-soft border-b border-gold/40 overflow-hidden">
       <Link
         href="/krishna-pushkaralu-2028"
-        aria-label="2028 కృష్ణా పుష్కర మహోత్సవం ప్రత్యేక పేజీని చూడండి"
         className="block py-2 px-3 hover:bg-maroon transition-colors group"
       >
         {shouldReduceMotion ? (

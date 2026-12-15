@@ -71,8 +71,9 @@ export function DonationSection() {
                 {DONATION_INFO.section80GEffectiveDateTe})
               </dd>
             </div>
+          </dl>
 
-            {DONATION_INFO.hasFcraApproval && (
+          {DONATION_INFO.hasFcraApproval && (
               <div className="sm:col-span-2 rounded-xl bg-gradient-to-r from-sandalwood to-sandalwood-light p-4 border border-gold/55 space-y-2">
                 <div className="flex items-center gap-2 text-maroon font-bold text-sm">
                   <Globe className="h-4 w-4 text-saffron-deep shrink-0" />
@@ -93,7 +94,7 @@ export function DonationSection() {
                     href={fcraWhatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#15803D] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#15803D] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#166534] transition-colors"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     <span>వాట్సాప్‌లో FCRA వివరాలు</span>
@@ -101,7 +102,6 @@ export function DonationSection() {
                 </div>
               </div>
             )}
-          </dl>
         </div>
 
         <div className="lg:col-span-5 temple-card rounded-2xl p-3 bg-white">
