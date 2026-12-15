@@ -28,12 +28,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const now = new Date();
 
-  const baseEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${SITE_URL}${route}/`,
-    lastModified: now,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.8,
-  }));
+  const baseEntries: MetadataRoute.Sitemap = staticRoutes.flatMap((route) => {
+    const teUrl = `${SITE_URL}${route}/`;
+    const enUrl = `${SITE_URL}/en${route}/`;
+    const common = {
+      lastModified: now,
+      changeFrequency: (route === "" ? "weekly" : "monthly") as "weekly" | "monthly",
+      priority: route === "" ? 1 : 0.8,
+      alternates: {
+        languages: {
+          te: teUrl,
+          en: enUrl,
+        },
+      },
+    };
+    return [
+      { url: teUrl, ...common },
+      { url: enUrl, ...common },
+    ];
+  });
 
   const eventEntries: MetadataRoute.Sitemap = EVENTS.map((ev) => ({
     url: `${SITE_URL}/events/${ev.slug}/`,

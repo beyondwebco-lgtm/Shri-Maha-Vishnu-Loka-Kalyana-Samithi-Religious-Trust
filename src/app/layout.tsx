@@ -8,6 +8,7 @@ import { MotionProvider } from "@/components/MotionPrimitives";
 import { PageTransition } from "@/components/PageTransition";
 import { ScrollProgressBar } from "@/components/ScrollTransitions";
 import { DonationModalProvider } from "@/components/DonationModalContext";
+import { LanguageProvider } from "@/i18n/LanguageContext";
 import { DonationModal } from "@/components/DonationModal";
 import { AnnouncementTicker } from "@/components/AnnouncementTicker";
 import { BottomPushkaramBanner } from "@/components/BottomPushkaramBanner";
@@ -115,7 +116,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <MotionProvider>
-          <DonationModalProvider>
+          <LanguageProvider>
+            <DonationModalProvider>
             <ScrollProgressBar />
             <a
               href="#main-content"
@@ -132,7 +134,8 @@ export default function RootLayout({
             <SiteFooter />
             <FloatingActions />
             <DonationModal />
-          </DonationModalProvider>
+            </DonationModalProvider>
+          </LanguageProvider>
         </MotionProvider>
       </body>
     </html>

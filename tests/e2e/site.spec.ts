@@ -112,3 +112,34 @@ test.describe("Accessibility (axe-core)", () => {
     expect(criticalOrSerious).toEqual([]);
   });
 });
+
+test.describe("Bilingual Support (English & Telugu)", () => {
+  test("switches from Telugu /donate to English /en/donate and persists", async ({ page }) => {
+    await page.setViewportSize({ width: 1560, height: 900 });
+    await page.goto("/donate", { waitUntil: "networkidle" });
+    await expect(page.locator("html")).toHaveAttribute("lang", "te");
+
+    await page.getByRole("button", { name: "English" }).first().click();
+    await page.waitForURL("**/en/donate**");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+    const storedLocale = await page.evaluate(() =>
+      window.localStorage.getItem("smvlks_locale")
+    );
+    expect(storedLocale).toBe("en");
+
+    // Bank details remain identical in English
+    await expect(page.getByText("922020030654205").first()).toBeVisible();
+    await expect(page.getByText("UTIB0004570").first()).toBeVisible();
+  });
+
+  test("switches from English /en/about back to Telugu /about", async ({ page }) => {
+    await page.setViewportSize({ width: 1560, height: 900 });
+    await page.goto("/en/about", { waitUntil: "networkidle" });
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+    await page.getByRole("button", { name: "తెలుగు" }).first().click();
+    await page.waitForURL((url) => !url.pathname.startsWith("/en"));
+    await expect(page.locator("html")).toHaveAttribute("lang", "te");
+  });
+});

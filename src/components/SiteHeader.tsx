@@ -8,6 +8,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { HEADER_NAV_ITEMS } from "@/data/navigation";
 import { TRUST_INFO } from "@/data/trust";
 import { useDonationModal } from "./DonationModalContext";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function SiteHeader() {
   const [openForPath, setOpenForPath] = useState<string | null>(null);
@@ -15,6 +17,19 @@ export function SiteHeader() {
   const pathname = usePathname();
   const mobileOpen = openForPath === pathname;
   const { openDonationModal } = useDonationModal();
+  const { locale, t, localizePath } = useLanguage();
+
+  const NAV_LABELS: Record<string, string> = {
+    "/": t.nav.home,
+    "/about": t.nav.about,
+    "/founder": t.nav.founder,
+    "/spiritual-activities": t.nav.spiritualActivities,
+    "/social-services": t.nav.socialServices,
+    "/krishna-pushkaralu-2028": t.nav.krishnaPushkaralu,
+    "/gallery": t.nav.gallery,
+    "/news": t.nav.news,
+    "/contact": t.nav.contact,
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -32,8 +47,9 @@ export function SiteHeader() {
   }, []);
 
   const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname?.startsWith(href);
+    const localized = localizePath(href);
+    if (href === "/") return pathname === "/" || pathname === "/en" || pathname === "/en/";
+    return pathname?.startsWith(localized);
   };
 
   return (
@@ -62,10 +78,10 @@ export function SiteHeader() {
             </div>
             <div className="min-w-0 max-w-[190px] sm:max-w-none">
               <span className="block font-serif text-xs sm:text-sm 2xl:text-[15px] font-bold text-maroon leading-snug group-hover:text-maroon-deep transition-colors">
-                {TRUST_INFO.shortNameTe}
+                {locale === "en" ? "Shri Maha Vishnu Loka Kalyana Samithi" : TRUST_INFO.shortNameTe}
               </span>
               <span className="hidden sm:block xl:hidden 2xl:block text-[11px] font-medium text-brown-muted/90 leading-tight mt-0.5">
-                ధార్మిక ట్రస్ట్ • హనుమాన్ జంక్షన్
+                {t.header.subtitle}
               </span>
             </div>
           </Link>
@@ -80,21 +96,24 @@ export function SiteHeader() {
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  href={localizePath(item.href)}
                   className={`px-2 2xl:px-3 py-1.5 rounded-full text-[12px] 2xl:text-[13.5px] font-semibold whitespace-nowrap transition-all duration-200 ${
                     active
                       ? "bg-maroon text-ivory shadow-sm"
                       : "text-brown hover:bg-sandalwood/70 hover:text-maroon"
                   }`}
                 >
-                  {item.labelTe}
+                  {NAV_LABELS[item.href] ?? item.labelTe}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Highlighted Gold Donation CTA + Mobile Menu Button */}
+          {/* Language Switcher + Donation CTA + Mobile Menu Button */}
           <div className="flex items-center gap-2.5 shrink-0">
+            <div className="hidden 2xl:block">
+              <LanguageSwitcher />
+            </div>
             <button
               type="button"
               onClick={() => {
@@ -104,7 +123,7 @@ export function SiteHeader() {
               className="hidden sm:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-saffron via-gold to-saffron-deep px-4 py-2 text-xs 2xl:text-sm font-bold text-brown shadow-sm border border-maroon/20 hover:shadow-md hover:brightness-105 active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
             >
               <HeartHandshake className="h-4 w-4 text-maroon" />
-              <span>విరాళం అందించండి</span>
+              <span>{t.header.donateCta}</span>
             </button>
 
             <button
@@ -140,12 +159,15 @@ export function SiteHeader() {
               aria-label="మొబైల్ నావిగేషన్"
               className="mx-auto max-w-7xl px-4 py-4 flex flex-col gap-1.5"
             >
+              <div className="pb-2">
+                <LanguageSwitcher compact />
+              </div>
               {HEADER_NAV_ITEMS.map((item) => {
                 const active = isActive(item.href);
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={localizePath(item.href)}
                     onClick={() => setOpenForPath(null)}
                     className={`rounded-xl px-4 py-3 text-base font-semibold transition-colors ${
                       active
@@ -153,7 +175,7 @@ export function SiteHeader() {
                         : "text-brown hover:bg-sandalwood-light hover:text-maroon"
                     }`}
                   >
-                    {item.labelTe}
+                    {NAV_LABELS[item.href] ?? item.labelTe}
                   </Link>
                 );
               })}
