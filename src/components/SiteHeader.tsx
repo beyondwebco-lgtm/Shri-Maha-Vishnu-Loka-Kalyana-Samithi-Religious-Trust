@@ -61,8 +61,8 @@ export function SiteHeader() {
       }`}
     >
       <div className="temple-border-top w-full" />
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <div className="flex h-[72px] items-center justify-between gap-4">
+      <div className="mx-auto max-w-[1536px] px-3 sm:px-5 lg:px-6">
+        <div className="flex h-[72px] items-center justify-between gap-2 xl:gap-3">
           {/* Brand Logo + Telugu Trust Name */}
           <Link
             href="/"
@@ -76,20 +76,20 @@ export function SiteHeader() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="min-w-0 max-w-[190px] sm:max-w-none">
-              <span className="block font-serif text-xs sm:text-sm 2xl:text-[15px] font-bold text-maroon leading-snug group-hover:text-maroon-deep transition-colors">
+            <div className="min-w-0 max-w-[175px] sm:max-w-[200px]">
+              <span className="block font-serif text-xs sm:text-[13px] font-bold text-maroon leading-tight group-hover:text-maroon-deep transition-colors">
                 {locale === "en" ? "Shri Maha Vishnu Loka Kalyana Samithi" : TRUST_INFO.shortNameTe}
               </span>
-              <span className="hidden sm:block xl:hidden 2xl:block text-[11px] font-medium text-brown-muted/90 leading-tight mt-0.5">
+              <span className="hidden sm:block xl:hidden 2xl:block text-[10.5px] font-medium text-brown-muted/90 leading-tight mt-0.5 truncate">
                 {t.header.subtitle}
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation (9 Telugu items) */}
+          {/* Desktop Navigation (9 items) */}
           <nav
             aria-label="ప్రధాన నావిగేషన్"
-            className="hidden xl:flex items-center gap-0.5 2xl:gap-1 rounded-full bg-sandalwood-light/60 border border-gold/25 px-1.5 2xl:px-2 py-1"
+            className="hidden xl:flex items-center gap-0.5 rounded-full bg-sandalwood-light/60 border border-gold/25 px-1.5 py-1 min-w-0"
           >
             {HEADER_NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
@@ -97,7 +97,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={localizePath(item.href)}
-                  className={`px-2 2xl:px-3 py-1.5 rounded-full text-[12px] 2xl:text-[13.5px] font-semibold whitespace-nowrap transition-all duration-200 ${
+                  className={`px-2 2xl:px-2.5 py-1.5 rounded-full text-[11.5px] 2xl:text-[12.5px] font-semibold whitespace-nowrap transition-all duration-200 ${
                     active
                       ? "bg-maroon text-ivory shadow-sm"
                       : "text-brown hover:bg-sandalwood/70 hover:text-maroon"
@@ -110,7 +110,7 @@ export function SiteHeader() {
           </nav>
 
           {/* Language Switcher + Donation CTA + Mobile Menu Button */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <div className="hidden 2xl:block">
               <LanguageSwitcher />
             </div>
@@ -120,7 +120,7 @@ export function SiteHeader() {
                 setOpenForPath(null);
                 openDonationModal(80);
               }}
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-saffron via-gold to-saffron-deep px-4 py-2 text-xs 2xl:text-sm font-bold text-brown shadow-sm border border-maroon/20 hover:shadow-md hover:brightness-105 active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-saffron via-gold to-saffron-deep px-3.5 py-1.5 text-xs font-bold text-brown shadow-sm border border-maroon/20 hover:shadow-md hover:brightness-105 active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
             >
               <HeartHandshake className="h-4 w-4 text-maroon" />
               <span>{t.header.donateCta}</span>
