@@ -67,7 +67,7 @@ test.describe("Donation, Bank Details & Donor Form", () => {
     await expect(page.getByText("922020030654205").first()).toBeVisible();
     await expect(page.getByText("UTIB0004570").first()).toBeVisible();
     await expect(page.getByText("521211003").first()).toBeVisible();
-    await expect(page.getByText("SRI MAHAVISHNU LOKAKALYAN").first()).toBeVisible();
+    await expect(page.getByText("SRI MAHAVISHNU LOKAKALYANA SAMITHI").first()).toBeVisible();
 
     const qrImg = page.locator('img[src*="donation-qr.jpg"]').first();
     await expect(qrImg).toBeVisible();
