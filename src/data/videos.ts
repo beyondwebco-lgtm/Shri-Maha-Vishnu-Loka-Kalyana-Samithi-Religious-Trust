@@ -14,6 +14,18 @@ export interface TrustVideo {
 
 export const VIDEOS: TrustVideo[] = [
   {
+    id: "vid-2026-seva-highlights",
+    titleTe: "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి సేవా కార్యక్రమాల విశేషాలు",
+    categoryTe: "ఆధ్యాత్మిక & సేవా కార్యక్రమాలు",
+    descriptionTe:
+      "సమితి ఆధ్వర్యంలో నిర్వహించిన ఆధ్యాత్మిక, అన్నదాన మరియు ధార్మిక సేవా కార్యక్రమాల ప్రత్యేక వీడియో దృశ్యాలు.",
+    videoUrl: "/videos/trust-seva-highlights.mp4",
+    thumbnail: "/images/videos/trust-seva-highlights.jpg",
+    altTe: "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి సేవా కార్యక్రమాల వీడియో థంబ్‌నెయిల్",
+    dateTe: "2026 డిసెంబర్",
+    verification: LEADERS_PAGE_SOURCE,
+  },
+  {
     id: "vid-2023-1",
     titleTe: "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి ధార్మిక సేవా కార్యక్రమం — 1",
     categoryTe: "ఆధ్యాత్మిక & సేవా కార్యక్రమాలు",
