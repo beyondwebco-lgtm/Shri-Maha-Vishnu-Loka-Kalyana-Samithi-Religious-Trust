@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
+import Link from "next/link";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { SectionHeader } from "@/components/SacredMotifs";
 import { FadeInSection } from "@/components/MotionPrimitives";
@@ -70,6 +72,29 @@ export default function KrishnaPushkaralu2028Page() {
 
           {/* Countdown */}
           <PushkaramCountdown />
+
+          {/* Cross-link to Sri Mahalakshmi Kotinama Japa Mahayagnam */}
+          <div className="rounded-3xl border-2 border-gold bg-gradient-to-r from-maroon-deep via-maroon to-maroon-deep p-6 sm:p-8 text-ivory flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+            <div className="space-y-2 text-center lg:text-left">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-soft">
+                <Sparkles className="h-4 w-4 text-saffron" />
+                <span>కృష్ణా పుష్కర ప్రయుక్త ప్రత్యేక ఆధ్యాత్మిక కైంకర్యం</span>
+              </p>
+              <h3 className="font-serif text-xl sm:text-3xl font-bold text-ivory">
+                శ్రీ మహాలక్ష్మీ అమ్మవారి కోటినామ జప మహాయజ్ఞం
+              </h3>
+              <p className="text-sm sm:text-base text-sandalwood">
+                1008 మంది భక్తుల లక్ష్యంతో ఒక సంవత్సరం పాటు మహత్తర నామ జప కైంకర్యం • మహామంత్రం: ఓం శ్రీం శ్రీయై నమః
+              </p>
+            </div>
+            <Link
+              href="/mahalakshmi-kotinama-japa-yagnam"
+              className="shrink-0 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-saffron to-gold px-6 py-3 text-sm sm:text-base font-bold text-brown shadow hover:brightness-105 transition-all"
+            >
+              <span>మహాయజ్ఞం పేజీని చూడండి</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

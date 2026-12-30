@@ -54,7 +54,7 @@ export const DONATION_INFO: DonationDetails = {
   fcraRegistrationNumber: null,
   fcraTitleTe: "FCRA అనుమతి (విదేశీ విరాళాలు)",
   fcraDescriptionTe:
-    "మన ట్రస్ట్‌కు FCRA (ఫారెన్ కరెన్సీ రెగ్యులేషన్ యాక్ట్) ప్రకారం విదేశీ విరాళాలు స్వీకరించడానికి అనుమతి కలదు. విదేశీ భక్తులు మరియు ప్రవాస భారతీయులు (NRIs) అధికారిక FCRA బ్యాంకు వివరాల కోసం ట్రస్ట్ కార్యాలయాన్ని సంప్రదించగలరు.",
+    "మన ట్రస్ట్‌కు FCRA (ఫారెన్ కరెన్సీ రెగ్యులేషన్ యాక్ట్) అనుమతి లభించినట్లు ట్రస్ట్ తెలిపింది. ప్రస్తుత చెల్లుబాటు మరియు ప్రత్యేక FCRA బ్యాంకు ఖాతా వివరాలు అధికారికంగా నిర్ధారించబడే వరకు సాధారణ విరాళాల ఖాతాకు విదేశీ విరాళాలను పంపవద్దని విజ్ఞప్తి. వివరాలకు 8309116041, 9515786252 నంబర్లను సంప్రదించండి.",
   trustNameTe: TRUST_INFO.nameTe,
   registrationNumber: TRUST_INFO.registrationNumber,
   registrationDateTe: TRUST_INFO.establishedDateTe,

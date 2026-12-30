@@ -36,11 +36,12 @@ import {
   YourSupportSection,
 } from "@/components/PushkaramServicesSection";
 import { DonorRegistrationForm } from "@/components/DonorRegistrationForm";
+import { TrustAchievements } from "@/components/TrustAchievements";
 import { PUSHKARAM_2028_DATA } from "@/data/pushkaram2028";
+import { MAHALAKSHMI_YAGNAM_DATA } from "@/data/mahalakshmiYagnam";
 import {
   TRUST_INFO,
   TRUST_JOURNEY,
-  SPIRITUAL_MILESTONE_STATS,
 } from "@/data/trust";
 import { FOUNDER_DATA } from "@/data/founder";
 import { SPIRITUAL_ACTIVITIES } from "@/data/spiritualActivities";
@@ -57,6 +58,59 @@ export default function HomePage() {
     <>
       {/* Section 01: Spiritual Hero Section */}
       <HeroSection />
+
+      {/* Featured Announcement: Sri Mahalakshmi Kotinama Japa Mahayagnam */}
+      <section className="py-12 sm:py-16 bg-gradient-to-br from-[#4A0012] via-maroon to-[#3A000D] text-ivory border-b-4 border-gold/70 relative overflow-hidden">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-black/25 px-4 py-1 text-xs sm:text-sm font-bold text-gold-soft">
+                <Sparkles className="h-4 w-4 text-saffron" />
+                <span>{MAHALAKSHMI_YAGNAM_DATA.eyebrowTe}</span>
+              </div>
+              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-ivory leading-snug">
+                {MAHALAKSHMI_YAGNAM_DATA.pageTitleTe}
+              </h2>
+              <p className="text-sm sm:text-lg text-sandalwood leading-relaxed">
+                {MAHALAKSHMI_YAGNAM_DATA.subtitleTe} • ప్రతిరోజూ 108 సార్లు{" "}
+                <strong className="text-gold-soft">
+                  {MAHALAKSHMI_YAGNAM_DATA.mahamantramTe}
+                </strong>
+              </p>
+              <p className="text-xs sm:text-sm text-sandalwood/90">
+                {MAHALAKSHMI_YAGNAM_DATA.programPeriodTe}
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/mahalakshmi-kotinama-japa-yagnam"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-saffron via-gold to-saffron-deep px-6 py-3 text-sm sm:text-base font-bold text-brown shadow-lg hover:brightness-105 transition-all"
+                >
+                  <span>మహాయజ్ఞం వివరాలు చూడండి</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/mahalakshmi-kotinama-japa-yagnam#yagnam-registration"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-gold px-5 py-3 text-sm sm:text-base font-bold text-ivory hover:bg-white/10 transition-colors"
+                >
+                  <span>భాగస్వాములు కండి</span>
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-3xl border-2 border-gold/70 shadow-2xl bg-black/20">
+                <img
+                  src={MAHALAKSHMI_YAGNAM_DATA.heroImage}
+                  alt={MAHALAKSHMI_YAGNAM_DATA.heroImageAltTe}
+                  className="w-full h-auto object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Achievements & 8 Core Services */}
+      <TrustAchievements />
 
       {/* 2028 Krishna Pushkaram Mahotsavam & Countdown Section */}
       <section
@@ -126,6 +180,12 @@ export default function HomePage() {
             </ImageScrollReveal>
 
             <FadeInSection delay={0.1} className="lg:col-span-7 space-y-4">
+              <p className="font-serif text-lg sm:text-xl font-bold text-saffron-deep">
+                {TRUST_INFO.greetingHeadingTe}
+              </p>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-maroon">
+                {TRUST_INFO.greetingSubheadingTe}
+              </h3>
               {TRUST_INFO.aboutParagraphsTe.slice(0, 3).map((para, idx) => (
                 <p
                   key={idx}
@@ -145,27 +205,6 @@ export default function HomePage() {
                 </Link>
               </div>
             </FadeInSection>
-          </div>
-
-          {/* Spiritual Seva Milestone Counters (1163 Srinivasa Kalyanams & 70+ Udayastamana Sevas) */}
-          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {SPIRITUAL_MILESTONE_STATS.map((stat, idx) => (
-              <StaggerCard
-                key={stat.id}
-                index={idx}
-                className="temple-card rounded-2xl p-5 sm:p-6 text-center"
-              >
-                <p className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-maroon">
-                  {stat.valueTe}
-                </p>
-                <p className="mt-1.5 font-serif text-base sm:text-lg font-bold text-saffron-deep">
-                  {stat.labelTe}
-                </p>
-                <p className="mt-1 text-xs sm:text-sm text-brown-muted leading-snug">
-                  {stat.detailTe}
-                </p>
-              </StaggerCard>
-            ))}
           </div>
         </div>
       </section>
@@ -269,27 +308,6 @@ export default function HomePage() {
                 </div>
               </div>
             </FadeInSection>
-          </div>
-
-          {/* Spiritual Seva Milestone Counters (1163 Srinivasa Kalyanams & 70+ Udayastamana Sevas) */}
-          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {SPIRITUAL_MILESTONE_STATS.map((stat, idx) => (
-              <StaggerCard
-                key={stat.id}
-                index={idx}
-                className="temple-card rounded-2xl p-5 sm:p-6 text-center"
-              >
-                <p className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-maroon">
-                  {stat.valueTe}
-                </p>
-                <p className="mt-1.5 font-serif text-base sm:text-lg font-bold text-saffron-deep">
-                  {stat.labelTe}
-                </p>
-                <p className="mt-1 text-xs sm:text-sm text-brown-muted leading-snug">
-                  {stat.detailTe}
-                </p>
-              </StaggerCard>
-            ))}
           </div>
         </div>
       </section>

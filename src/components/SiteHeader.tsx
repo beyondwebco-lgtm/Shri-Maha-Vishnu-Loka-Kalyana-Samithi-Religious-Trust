@@ -22,6 +22,7 @@ export function SiteHeader() {
   const NAV_LABELS: Record<string, string> = {
     "/": t.nav.home,
     "/about": t.nav.about,
+    "/mahalakshmi-kotinama-japa-yagnam": "కోటినామ జప మహాయజ్ఞం",
     "/founder": t.nav.founder,
     "/spiritual-activities": t.nav.spiritualActivities,
     "/social-services": t.nav.socialServices,

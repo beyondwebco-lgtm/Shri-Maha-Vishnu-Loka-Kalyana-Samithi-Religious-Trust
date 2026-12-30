@@ -6,7 +6,7 @@ export interface NavItem {
 export const HEADER_NAV_ITEMS: NavItem[] = [
   { labelTe: "ముఖపుట", href: "/" },
   { labelTe: "మా గురించి", href: "/about" },
-  { labelTe: "వ్యవస్థాపకులు", href: "/founder" },
+  { labelTe: "కోటినామ జప మహాయజ్ఞం", href: "/mahalakshmi-kotinama-japa-yagnam" },
   { labelTe: "ఆధ్యాత్మిక కార్యక్రమాలు", href: "/spiritual-activities" },
   { labelTe: "సేవా కార్యక్రమాలు", href: "/social-services" },
   { labelTe: "కృష్ణా పుష్కరాలు 2028", href: "/krishna-pushkaralu-2028" },
@@ -18,6 +18,7 @@ export const HEADER_NAV_ITEMS: NavItem[] = [
 export const FOOTER_QUICK_LINKS: NavItem[] = [
   { labelTe: "ముఖపుట", href: "/" },
   { labelTe: "మా గురించి", href: "/about" },
+  { labelTe: "కోటినామ జప మహాయజ్ఞం", href: "/mahalakshmi-kotinama-japa-yagnam" },
   { labelTe: "వ్యవస్థాపకులు", href: "/founder" },
   { labelTe: "ఆధ్యాత్మిక కార్యక్రమాలు", href: "/spiritual-activities" },
   { labelTe: "సేవా కార్యక్రమాలు", href: "/social-services" },

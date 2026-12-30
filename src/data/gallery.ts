@@ -1,7 +1,10 @@
 import { LEADERS_PAGE_SOURCE, SourceMetadata } from "./trust";
+import { MAHALAKSHMI_YAGNAM_DATA } from "./mahalakshmiYagnam";
 
 export type GalleryCategory =
   | "all"
+  | "kotinama-yagnam"
+  | "kalash-devotees"
   | "spiritual"
   | "annadanam"
   | "social"
@@ -22,6 +25,8 @@ export interface GalleryItem {
 
 export const GALLERY_FILTERS: { id: GalleryCategory; labelTe: string }[] = [
   { id: "all", labelTe: "అన్ని చిత్రాలు" },
+  { id: "kotinama-yagnam", labelTe: "కోటినామ జప మహాయజ్ఞం" },
+  { id: "kalash-devotees", labelTe: "కలశం స్వీకరించిన భక్తులు" },
   { id: "spiritual", labelTe: "ఆధ్యాత్మిక కార్యక్రమాలు" },
   { id: "annadanam", labelTe: "అన్నదాన కార్యక్రమాలు" },
   { id: "social", labelTe: "సేవా కార్యక్రమాలు" },
@@ -598,4 +603,34 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     aspect: "landscape",
     verification: LEADERS_PAGE_SOURCE,
   },
+  ...MAHALAKSHMI_YAGNAM_DATA.posters.map((poster) => ({
+    id: `gal-${poster.id}`,
+    titleTe: poster.titleTe,
+    category: "kotinama-yagnam" as const,
+    categoryLabelTe: "కోటినామ జప మహాయజ్ఞం",
+    image: poster.src,
+    altTe: poster.altTe,
+    aspect: "portrait" as const,
+    verification: {
+      source: "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి ట్రస్ట్ updates ఫోల్డర్",
+      sourceUrl: LEADERS_PAGE_SOURCE.sourceUrl,
+      date: "2026-12-30",
+      verified: true,
+    },
+  })),
+  ...MAHALAKSHMI_YAGNAM_DATA.devoteesGallery.map((photo) => ({
+    id: `gal-${photo.id}`,
+    titleTe: photo.titleTe,
+    category: "kalash-devotees" as const,
+    categoryLabelTe: photo.categoryTe,
+    image: photo.src,
+    altTe: photo.altTe,
+    aspect: "landscape" as const,
+    verification: {
+      source: "శ్రీ మహా విష్ణు లోక కళ్యాణ సమితి ట్రస్ట్ updates ఫోల్డర్",
+      sourceUrl: LEADERS_PAGE_SOURCE.sourceUrl,
+      date: "2026-12-30",
+      verified: true,
+    },
+  })),
 ];

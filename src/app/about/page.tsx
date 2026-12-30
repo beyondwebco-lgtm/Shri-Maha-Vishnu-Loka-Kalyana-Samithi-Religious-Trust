@@ -4,6 +4,7 @@ import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { SectionHeader } from "@/components/SacredMotifs";
 import { FadeInSection, StaggerCard } from "@/components/MotionPrimitives";
 import { ScrollTimelineContainer } from "@/components/ScrollTransitions";
+import { TrustCertifications } from "@/components/TrustCertifications";
 import {
   TRUST_INFO,
   TRUST_MEMBERS,
@@ -53,8 +54,11 @@ export default function AboutPage() {
             </FadeInSection>
 
             <FadeInSection delay={0.1} className="lg:col-span-7 space-y-4">
+              <p className="font-serif text-lg sm:text-xl font-bold text-saffron-deep">
+                {TRUST_INFO.greetingHeadingTe}
+              </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-maroon">
-                ధర్మ పరిరక్షణ మరియు మానవ సేవే లక్ష్యంగా...
+                {TRUST_INFO.greetingSubheadingTe}
               </h2>
               {TRUST_INFO.aboutParagraphsTe.map((para, idx) => (
                 <p
@@ -122,6 +126,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Trust Certifications (12A, 80G, FCRA) */}
+      <TrustCertifications />
 
       {/* Verified Trust Members */}
       <section className="py-16 bg-ivory">
