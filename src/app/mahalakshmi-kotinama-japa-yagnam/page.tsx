@@ -7,6 +7,7 @@ import { JapaInstructions } from "@/components/JapaInstructions";
 import { MonthlyOffering } from "@/components/MonthlyOffering";
 import { YagnamTimeline } from "@/components/YagnamTimeline";
 import { DevoteesGallery } from "@/components/DevoteesGallery";
+import { VideoGallerySection } from "@/components/VideoGallerySection";
 import { YagnamRegistration } from "@/components/YagnamRegistration";
 import { SpiritualCallToAction } from "@/components/SpiritualCallToAction";
 import { DonationSection } from "@/components/DonationSection";
@@ -223,6 +224,21 @@ export default function MahalakshmiKotinamaJapaYagnamPage() {
 
       {/* Authentic Devotees Kalash Gallery (from updates folder) */}
       <DevoteesGallery />
+
+      {/* Relevant Mahalakshmi Yagnam & Kalash Videos */}
+      <section className="py-16 sm:py-20 bg-ivory border-t border-gold/25">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <SectionHeader
+            eyebrowTe="దృశ్య శ్రవణ విశేషాలు"
+            titleTe="మా కార్యక్రమాల వీడియోలు"
+            subtitleTe="కోటినామ జప మహాయజ్ఞం, జపమాల మరియు హుండీ కలశాల పంపిణీ గురించిన వీడియోలు"
+          />
+          <VideoGallerySection
+            categories={["kotinama-yagnam", "kalash-distribution", "kalyanam"]}
+            showFilters={false}
+          />
+        </div>
+      </section>
 
       {/* Registration & WhatsApp Form */}
       <YagnamRegistration />

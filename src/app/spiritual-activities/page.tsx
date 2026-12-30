@@ -3,6 +3,8 @@ import React from "react";
 import { Calendar, MapPin, CheckCircle2 } from "lucide-react";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { StaggerCard } from "@/components/MotionPrimitives";
+import { SectionHeader } from "@/components/SacredMotifs";
+import { VideoGallerySection } from "@/components/VideoGallerySection";
 import { SPIRITUAL_ACTIVITIES } from "@/data/spiritualActivities";
 
 export const metadata: Metadata = {
@@ -78,6 +80,20 @@ export default function SpiritualActivitiesPage() {
               </div>
             </StaggerCard>
           ))}
+        </div>
+      </section>
+
+      <section className="py-16 bg-sandalwood-light/65 border-t border-gold/25">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <SectionHeader
+            eyebrowTe="దృశ్య విశేషాలు"
+            titleTe="మా కార్యక్రమాల వీడియోలు"
+            subtitleTe="శ్రీనివాస కల్యాణములు, యజ్ఞయాగాదులు మరియు ఆధ్యాత్మిక కార్యక్రమాల వీడియోలు"
+          />
+          <VideoGallerySection
+            categories={["kalyanam", "yagnam-homam", "spiritual"]}
+            showFilters={false}
+          />
         </div>
       </section>
     </>
