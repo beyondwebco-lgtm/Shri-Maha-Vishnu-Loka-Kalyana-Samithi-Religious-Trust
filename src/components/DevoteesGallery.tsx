@@ -52,7 +52,7 @@ export function DevoteesGallery({ showPosters = true }: { showPosters?: boolean 
         <SectionHeader
           eyebrowTe="అసలు ఫోటోలు (updates ఫోల్డర్)"
           titleTe="కలశం స్వీకరించిన భక్తులు"
-          subtitleTe="జపమాల మరియు శ్రీ మహాలక్ష్మీ అమ్మవారి పుష్కర కైంకర్య హుండీ కలశం స్వీకరించిన భక్తుల దృశ్యాలు"
+          subtitleTe={MAHALAKSHMI_YAGNAM_DATA.kalashasReceivedStatementTe}
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

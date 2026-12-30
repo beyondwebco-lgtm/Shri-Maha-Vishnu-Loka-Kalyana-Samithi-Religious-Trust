@@ -33,7 +33,7 @@ export function TrustAchievements({ showServices = true }: { showServices?: bool
         </div>
 
         <p className="text-center text-xs sm:text-sm text-brown-muted">
-          గమనిక: 1008 మంది భక్తులు అనే సంఖ్య కోటినామ జప మహాయజ్ఞంలో లక్ష్యంగా పెట్టుకున్న భక్తుల సంఖ్య మాత్రమే (ఇప్పటికే నమోదైన సంఖ్య కాదు).
+          ఇప్పటివరకు 405 మంది భక్తులు ఈ విధంగా శ్రీ కృష్ణా పుష్కర కైంకర్యం హుండీ కలశాన్ని స్వీకరించారు (మొత్తం లక్ష్యం: 1008 మంది భక్తులు).
         </p>
 
         {/* 8 Core Services Showcase */}
