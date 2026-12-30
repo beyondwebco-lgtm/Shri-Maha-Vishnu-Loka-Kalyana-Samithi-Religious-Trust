@@ -28,6 +28,9 @@ export function KalashDistribution() {
           <p className="text-base sm:text-lg font-semibold text-ivory leading-relaxed">
             {MAHALAKSHMI_YAGNAM_DATA.kalashasReceivedStatementTe}
           </p>
+          <p className="inline-block rounded-full bg-black/30 border border-gold/50 px-4 py-1.5 font-serif text-sm sm:text-base font-bold text-gold-soft">
+            🙏 {MAHALAKSHMI_YAGNAM_DATA.kalashasRemainingStatementTe}
+          </p>
           <div
             className="mx-auto max-w-md h-3 rounded-full bg-black/35 overflow-hidden border border-gold/40"
             role="progressbar"

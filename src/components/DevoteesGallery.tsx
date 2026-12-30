@@ -50,10 +50,45 @@ export function DevoteesGallery({ showPosters = true }: { showPosters?: boolean 
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
         <SectionHeader
-          eyebrowTe="అసలు ఫోటోలు (updates ఫోల్డర్)"
+          eyebrowTe="శ్రీ కృష్ణా పుష్కర కైంకర్యం"
           titleTe="కలశం స్వీకరించిన భక్తులు"
           subtitleTe={MAHALAKSHMI_YAGNAM_DATA.kalashasReceivedStatementTe}
         />
+
+        {/* Remaining Opportunity Highlight Banner */}
+        <div className="mx-auto max-w-3xl rounded-2xl border-2 border-gold bg-gradient-to-r from-maroon-deep via-maroon to-maroon-deep px-5 py-5 sm:px-8 sm:py-6 text-center text-ivory shadow-lg space-y-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:text-base">
+            <span className="font-semibold text-sandalwood">
+              స్వీకరించిన భక్తులు:{" "}
+              <strong className="font-serif text-lg sm:text-xl text-gold-soft">
+                {MAHALAKSHMI_YAGNAM_DATA.kalashasReceivedCount}
+              </strong>
+            </span>
+            <span className="text-gold/60 hidden sm:inline">•</span>
+            <span className="font-semibold text-sandalwood">
+              మొత్తం లక్ష్యం:{" "}
+              <strong className="font-serif text-lg sm:text-xl text-gold-soft">
+                {MAHALAKSHMI_YAGNAM_DATA.targetDevotees}
+              </strong>
+            </span>
+          </div>
+          <p className="font-serif text-lg sm:text-2xl font-bold text-gold-soft leading-snug">
+            🙏 ఇంకా{" "}
+            <span className="underline decoration-saffron underline-offset-4">
+              {MAHALAKSHMI_YAGNAM_DATA.targetDevotees -
+                MAHALAKSHMI_YAGNAM_DATA.kalashasReceivedCount}
+            </span>{" "}
+            మంది భక్తులకు మాత్రమే అవకాశం కలదు!
+          </p>
+          <div className="pt-1">
+            <a
+              href="#yagnam-registration"
+              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-saffron via-gold to-saffron-deep px-5 py-2 text-xs sm:text-sm font-bold text-brown shadow hover:brightness-105 transition-all"
+            >
+              మీ కలశాన్ని ఇప్పుడే నమోదు చేసుకోండి
+            </a>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {allPhotos.map((photo, idx) => (
